@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { NAV_ITEMS } from "@/lib/nav";
 import { CONTACT, SITE } from "@/lib/site";
+import { CopyrightBar } from "./copyright-bar";
 import { LotusMark } from "./site-header";
 import { SocialLinks } from "./social-links";
-import { Year } from "./year";
 
 export function SiteFooter() {
   return (
@@ -72,14 +72,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-forest-800">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-cream-300/70 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>
-            © <Year /> {SITE.name}. All rights reserved.
-          </p>
-          <p className="devanagari text-base text-marigold-300/80">राधे राधे</p>
-        </div>
-      </div>
+      <CopyrightBar />
     </footer>
   );
 }
