@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Mukta, Playfair_Display, Yatra_One } from "next/font/google";
 import "./globals.css";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -49,7 +51,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${playfair.variable} ${mukta.variable} ${yatra.variable} h-full antialiased`}
     >
-      <body className="paper min-h-full flex flex-col">{children}</body>
+      <body className="paper min-h-full flex flex-col">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
