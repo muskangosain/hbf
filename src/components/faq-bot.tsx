@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FAQS, TRENDING_IDS, type FaqLink } from "@/content/faq";
 import { answer } from "@/lib/faq-engine";
-import { WHATSAPP_COMMUNITY_URL } from "@/lib/site";
+import { WHATSAPP_CHAT_URL } from "@/lib/site";
 import { ChatIcon, SendIcon, SparkleIcon } from "./icons";
 
 type Message = {
@@ -121,9 +121,9 @@ export function FaqBot() {
                     {m.link.label} →
                   </Link>
                 )}
-                {!m.link && m.text === FALLBACK.text && WHATSAPP_COMMUNITY_URL && (
+                {!m.link && m.text === FALLBACK.text && (
                   <a
-                    href={WHATSAPP_COMMUNITY_URL}
+                    href={WHATSAPP_CHAT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-sm font-semibold text-peacock-600 underline-offset-4 hover:underline"

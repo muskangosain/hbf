@@ -1,6 +1,6 @@
 import { MailIcon, WhatsappIcon } from "@/components/icons";
 import { SocialLinks } from "@/components/social-links";
-import { CONTACT, SITE } from "@/lib/site";
+import { CONTACT, SITE, WHATSAPP_CHAT_URL } from "@/lib/site";
 
 /** Section 7: contact details and social links. */
 export function ContactSection() {
@@ -21,7 +21,7 @@ export function ContactSection() {
             <Row
               label="WhatsApp"
               value={CONTACT.whatsapp}
-              href={CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}` : ""}
+              href={CONTACT.whatsapp ? WHATSAPP_CHAT_URL : ""}
               icon={<WhatsappIcon className="size-5" />}
             />
             <Row
@@ -30,11 +30,26 @@ export function ContactSection() {
               href={CONTACT.email ? `mailto:${CONTACT.email}` : ""}
               icon={<MailIcon className="size-5" />}
             />
-            <Row
-              label="Phone"
-              value={CONTACT.phone}
-              href={CONTACT.phone ? `tel:${CONTACT.phone.replace(/\s/g, "")}` : ""}
-            />
+            <div className="flex gap-4">
+              <dt className="w-24 shrink-0 pt-0.5 text-sm font-semibold tracking-wide text-ink-300 uppercase">
+                Phone
+              </dt>
+              <dd className="flex flex-col gap-1 text-lg text-ink-900">
+                {CONTACT.phones.length === 0 ? (
+                  <span className="text-ink-300">To be added</span>
+                ) : (
+                  CONTACT.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s/g, "")}`}
+                      className="text-forest-800 underline-offset-4 hover:underline"
+                    >
+                      {phone}
+                    </a>
+                  ))
+                )}
+              </dd>
+            </div>
           </dl>
         </div>
 

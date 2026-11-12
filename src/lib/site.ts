@@ -26,24 +26,27 @@ export const SOCIALS: readonly Social[] = [
   { key: "instagram", label: "Instagram", href: "" },
   { key: "x", label: "X", href: "" },
   { key: "facebook", label: "Facebook", href: "" },
-  { key: "whatsapp", label: "WhatsApp", href: "" },
-  { key: "gmail", label: "Gmail", href: "" },
+  { key: "whatsapp", label: "WhatsApp", href: "https://wa.me/919897808500" },
+  { key: "gmail", label: "Gmail", href: "mailto:haridasbiharitrust@gmail.com" },
   { key: "youtube", label: "YouTube", href: "" },
 ] as const;
 
 export type Contact = {
-  /** Display form, e.g. "+91 98765 43210". Empty until provided. */
-  phone: string;
+  /** Display form, e.g. "+91 98765 43210". */
+  phones: string[];
   email: string;
-  /** WhatsApp number with country code; wa.me link is derived from it. */
+  /** WhatsApp number with country code; the wa.me link is derived from it. */
   whatsapp: string;
 };
 
 export const CONTACT: Contact = {
-  phone: "",
-  email: "",
-  whatsapp: "",
+  phones: ["+91 98978 08500", "+91 88994 45522"],
+  email: "haridasbiharitrust@gmail.com",
+  whatsapp: "+91 98978 08500",
 };
+
+/** Direct chat link to the foundation's WhatsApp number. */
+export const WHATSAPP_CHAT_URL = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`;
 
 /** WhatsApp community invite link for the newsletter. Empty until provided. */
 export const WHATSAPP_COMMUNITY_URL: string = "";

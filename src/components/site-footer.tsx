@@ -50,8 +50,8 @@ export function SiteFooter() {
           </h3>
           <ul className="mt-5 space-y-2.5 text-[0.95rem] text-cream-300">
             <li>{SITE.address}</li>
-            <li className={CONTACT.phone ? "" : "text-cream-300/60"}>
-              Phone: {CONTACT.phone || "to be added"}
+            <li className={CONTACT.phones.length ? "" : "text-cream-300/60"}>
+              Phone: {CONTACT.phones.length ? CONTACT.phones.join(" · ") : "to be added"}
             </li>
             <li className={CONTACT.email ? "" : "text-cream-300/60"}>
               Email: {CONTACT.email || "to be added"}
