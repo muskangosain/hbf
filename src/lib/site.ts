@@ -31,14 +31,22 @@ export const SOCIALS: readonly Social[] = [
   { key: "youtube", label: "YouTube", href: "" },
 ] as const;
 
-export const CONTACT = {
+export type Contact = {
+  /** Display form, e.g. "+91 98765 43210". Empty until provided. */
+  phone: string;
+  email: string;
+  /** WhatsApp number with country code; wa.me link is derived from it. */
+  whatsapp: string;
+};
+
+export const CONTACT: Contact = {
   phone: "",
   email: "",
   whatsapp: "",
-} as const;
+};
 
 /** WhatsApp community invite link for the newsletter. Empty until provided. */
-export const WHATSAPP_COMMUNITY_URL = "";
+export const WHATSAPP_COMMUNITY_URL: string = "";
 
 export type ImageAsset = { src: string; alt: string };
 

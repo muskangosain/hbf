@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { NAV_ITEMS } from "@/lib/nav";
-import { SITE } from "@/lib/site";
+import { CONTACT, SITE } from "@/lib/site";
 import { LotusMark } from "./site-header";
+import { SocialLinks } from "./social-links";
 import { Year } from "./year";
 
 export function SiteFooter() {
@@ -49,9 +50,15 @@ export function SiteFooter() {
           </h3>
           <ul className="mt-5 space-y-2.5 text-[0.95rem] text-cream-300">
             <li>{SITE.address}</li>
-            <li className="text-cream-300/60">Phone: to be added</li>
-            <li className="text-cream-300/60">Email: to be added</li>
-            <li className="text-cream-300/60">WhatsApp: to be added</li>
+            <li className={CONTACT.phone ? "" : "text-cream-300/60"}>
+              Phone: {CONTACT.phone || "to be added"}
+            </li>
+            <li className={CONTACT.email ? "" : "text-cream-300/60"}>
+              Email: {CONTACT.email || "to be added"}
+            </li>
+            <li className={CONTACT.whatsapp ? "" : "text-cream-300/60"}>
+              WhatsApp: {CONTACT.whatsapp || "to be added"}
+            </li>
           </ul>
         </div>
 
@@ -59,11 +66,9 @@ export function SiteFooter() {
           <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-marigold-300">
             Follow
           </h3>
-          <ul className="mt-5 space-y-2.5 text-[0.95rem] text-cream-300/60">
-            <li>YouTube: to be added</li>
-            <li>Instagram: to be added</li>
-            <li>Facebook: to be added</li>
-          </ul>
+          <div className="mt-5">
+            <SocialLinks tone="dark" />
+          </div>
         </div>
       </div>
 
