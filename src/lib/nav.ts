@@ -1,5 +1,5 @@
 export type NavItem = {
-  href: "/about" | "/history" | "/stories" | "/sewa" | "/temple" | "/festivals" | "/donate";
+  href: "/" | "/about" | "/history" | "/stories" | "/sewa" | "/temple" | "/festivals" | "/donate";
   label: string;
   hindi: string;
   /** Full title used on the page itself, when longer than the nav label. */
@@ -12,6 +12,13 @@ export type NavItem = {
  * Donate is rendered as the call-to-action button, not a plain link.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
+  {
+    href: "/",
+    label: "Home",
+    hindi: "मुख्य पृष्ठ",
+    title: "Home",
+    blurb: "Back to the start.",
+  },
   {
     href: "/about",
     label: "About",
