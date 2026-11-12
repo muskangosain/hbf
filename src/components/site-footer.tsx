@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NAV_ITEMS } from "@/lib/nav";
 import { CONTACT, SITE } from "@/lib/site";
 import { CopyrightBar } from "./copyright-bar";
-import { LotusMark } from "./site-header";
 import { SocialLinks } from "./social-links";
 
 export function SiteFooter() {
@@ -11,9 +11,13 @@ export function SiteFooter() {
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-marigold-400 text-forest-900">
-              <LotusMark className="size-6" />
-            </span>
+            <Image
+              src="/logo.png"
+              alt=""
+              width={40}
+              height={40}
+              className="size-10 rounded-full"
+            />
             <div className="leading-none">
               <p className="devanagari text-xl text-marigold-300">{SITE.wordmarkHindi}</p>
               <p className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cream-100">

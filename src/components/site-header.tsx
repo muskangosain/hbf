@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { DONATE, MENU_ITEMS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
@@ -8,12 +9,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-cream-300/80 bg-cream-100/90 backdrop-blur">
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3" aria-label={SITE.name}>
-          <span
-            aria-hidden
-            className="flex size-10 items-center justify-center rounded-full bg-forest-700 text-cream-50 shadow-soft"
-          >
-            <LotusMark className="size-6" />
-          </span>
+          <Image
+            src="/logo.png"
+            alt=""
+            width={44}
+            height={44}
+            priority
+            className="size-11 rounded-full shadow-soft"
+          />
           <span className="flex flex-col leading-none">
             <span className="devanagari text-xl text-saffron-600 transition group-hover:text-saffron-700">
               {SITE.wordmarkHindi}
