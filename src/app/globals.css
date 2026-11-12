@@ -97,34 +97,37 @@
   --shadow-lift: 0 2px 4px rgb(30 36 25 / 0.06), 0 16px 40px rgb(30 36 25 / 0.1);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Base styles live in the base layer so Tailwind utilities can override them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--color-forest-800);
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-forest-800);
+  }
 
-::selection {
-  background: var(--color-marigold-200);
-  color: var(--color-ink-900);
+  ::selection {
+    background: var(--color-marigold-200);
+    color: var(--color-ink-900);
+  }
 }
 
 /* Subtle hand-made paper texture on the page background */
