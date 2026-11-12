@@ -26,7 +26,7 @@ export function Hero() {
         className="absolute inset-0 bg-linear-to-t from-forest-900 via-forest-900/55 to-forest-900/5"
       />
 
-      <div className="relative mx-auto flex min-h-[78vh] w-full max-w-7xl flex-col justify-end px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+      <div className="relative mx-auto flex min-h-[clamp(560px,78vh,920px)] w-full max-w-7xl flex-col justify-end px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pb-24">
         <p className="devanagari text-xl leading-relaxed text-marigold-300 sm:text-2xl lg:text-3xl">
           {SITE.shloka[0]}
           <br />
