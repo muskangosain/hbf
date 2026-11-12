@@ -65,12 +65,3 @@ export const NAV_ITEMS: readonly NavItem[] = [
 
 export const DONATE = NAV_ITEMS[NAV_ITEMS.length - 1];
 export const MENU_ITEMS = NAV_ITEMS.filter((item) => item.href !== "/donate");
-
-export const SITE = {
-  name: "Shri Haridas Bihari Foundation",
-  nameHindi: "श्री हरिदास बिहारी फ़ाउंडेशन",
-  wordmarkHindi: "श्री हरिदास बिहारी",
-  tagline: "Seva, satsang and service in Vrindavan",
-  shloka: ["नमः कुञ्ज बिहारिण्यै, नमः कुञ्ज बिहारिणे।", "स्वामी श्री हरिदासाय, गुरूणां गुरुवे नमः।।"],
-  address: "Vrindavan, Mathura, Uttar Pradesh",
-} as const;

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { NAV_ITEMS, SITE } from "@/lib/nav";
+import { NAV_ITEMS } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 import { LotusMark } from "./site-header";
 import { Year } from "./year";
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { DONATE, NAV_ITEMS, SITE } from "@/lib/nav";
+import { DONATE, NAV_ITEMS } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 
 export default function Home() {
   return (

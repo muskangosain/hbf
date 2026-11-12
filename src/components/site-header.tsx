@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { DONATE, MENU_ITEMS, SITE } from "@/lib/nav";
+import { DONATE, MENU_ITEMS } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader() {
