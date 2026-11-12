@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Shri Haridas Bihari Foundation — design tokens
+  Nature-led devotional palette inspired by Vrindavan:
+  tulsi & kadamba greens, marigold & saffron, lotus pink,
+  peacock teal, Yamuna-bank earth, and hand-made-paper creams.
+*/
+@theme {
+  /* Fonts (loaded via next/font in layout.tsx) */
+  --font-display: var(--font-playfair), "Georgia", serif;
+  --font-body: var(--font-mukta), system-ui, sans-serif;
+  --font-devanagari: var(--font-yatra), var(--font-mukta), serif;
+
+  /* Forest / Tulsi green — primary */
+  --color-forest-50: #eef5ef;
+  --color-forest-100: #d6e8da;
+  --color-forest-200: #add1b5;
+  --color-forest-300: #7fb58c;
+  --color-forest-400: #4f9461;
+  --color-forest-500: #2e7544;
+  --color-forest-600: #245d37;
+  --color-forest-700: #1c482b;
+  --color-forest-800: #163a22;
+  --color-forest-900: #0f2817;
+
+  /* Marigold / Genda — accent & calls to action */
+  --color-marigold-50: #fff8e6;
+  --color-marigold-100: #feedc2;
+  --color-marigold-200: #fbda85;
+  --color-marigold-300: #f5c24a;
+  --color-marigold-400: #e9a91f;
+  --color-marigold-500: #d49411;
+  --color-marigold-600: #b8800b;
+  --color-marigold-700: #8f6308;
+  --color-marigold-800: #664606;
+
+  /* Saffron / Kesar — warm emphasis */
+  --color-saffron-300: #f4a860;
+  --color-saffron-400: #ea8f3a;
+  --color-saffron-500: #e07a1f;
+  --color-saffron-600: #c2641a;
+  --color-saffron-700: #9a4e14;
+
+  /* Lotus / Kamal — soft highlight */
+  --color-lotus-50: #fdf2f4;
+  --color-lotus-100: #fbe4e8;
+  --color-lotus-200: #f5c9d1;
+  --color-lotus-300: #efb3be;
+  --color-lotus-400: #e4959f;
+  --color-lotus-500: #d97b8e;
+  --color-lotus-600: #bf5f73;
+  --color-lotus-700: #a94a5f;
+
+  /* Peacock / Mor — cool contrast, links */
+  --color-peacock-100: #d7eef0;
+  --color-peacock-300: #7fc0c8;
+  --color-peacock-500: #1b6e7a;
+  --color-peacock-600: #165b65;
+  --color-peacock-700: #124a52;
+  --color-peacock-800: #0d363c;
+
+  /* Earth / Mitti — grounding browns */
+  --color-earth-100: #ede3d6;
+  --color-earth-300: #c9ad8c;
+  --color-earth-500: #8a6340;
+  --color-earth-600: #6b4a2b;
+  --color-earth-700: #4a3219;
+  --color-earth-800: #33220f;
+
+  /* Cream / Kagaz — backgrounds */
+  --color-cream-50: #fdfbf5;
+  --color-cream-100: #fbf7ee;
+  --color-cream-200: #f3ead6;
+  --color-cream-300: #e8dbbe;
+  --color-cream-400: #d9c79e;
+
+  /* Ink — text */
+  --color-ink-900: #1e2419;
+  --color-ink-700: #3a4335;
+  --color-ink-500: #5a6354;
+  --color-ink-300: #8a9284;
+
+  /* Semantic aliases */
+  --color-background: var(--color-cream-100);
+  --color-foreground: var(--color-ink-900);
+  --color-primary: var(--color-forest-700);
+  --color-primary-hover: var(--color-forest-800);
+  --color-accent: var(--color-marigold-400);
+  --color-accent-hover: var(--color-marigold-500);
+  --color-muted: var(--color-ink-500);
+  --color-border: var(--color-cream-300);
+
+  /* Radii & shadows with a hand-crafted feel */
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgb(30 36 25 / 0.04), 0 8px 24px rgb(30 36 25 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(30 36 25 / 0.06), 0 16px 40px rgb(30 36 25 / 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-forest-800);
+}
+
+::selection {
+  background: var(--color-marigold-200);
+  color: var(--color-ink-900);
+}
+
+/* Subtle hand-made paper texture on the page background */
+.paper {
+  background-color: var(--color-cream-100);
+  background-image: radial-gradient(
+      rgb(30 36 25 / 0.035) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(rgb(255 255 255 / 0.6) 0.5px, transparent 0.5px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* Devanagari helper */
+.devanagari {
+  font-family: var(--font-devanagari);
+  font-weight: 400;
+  letter-spacing: 0;
 }
