@@ -26,7 +26,7 @@ export const SOCIALS: readonly Social[] = [
   { key: "instagram", label: "Instagram", href: "" },
   { key: "x", label: "X", href: "" },
   { key: "facebook", label: "Facebook", href: "" },
-  { key: "whatsapp", label: "WhatsApp", href: "https://wa.me/919897808500" },
+  { key: "whatsapp", label: "WhatsApp", href: "https://wa.me/918899445522" },
   { key: "gmail", label: "Gmail", href: "mailto:haridasbiharitrust@gmail.com" },
   { key: "youtube", label: "YouTube", href: "" },
 ] as const;
@@ -40,9 +40,9 @@ export type Contact = {
 };
 
 export const CONTACT: Contact = {
-  phones: ["+91 98978 08500", "+91 88994 45522"],
+  phones: ["+91 98978 08500"],
   email: "haridasbiharitrust@gmail.com",
-  whatsapp: "+91 98978 08500",
+  whatsapp: "+91 88994 45522",
 };
 
 /** Direct chat link to the foundation's WhatsApp number. */
