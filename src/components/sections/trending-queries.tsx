@@ -14,7 +14,7 @@ export function TrendingQueries() {
             Pick one of the trending questions or type your own.
           </p>
           <p className="mt-4 max-w-md text-sm text-ink-300">
-            Answers come from the foundation&rsquo;s own notes and are reviewed by
+            Answers come from the trust&rsquo;s own notes and are reviewed by
             the founder. For anything personal, reach us on WhatsApp below.
           </p>
         </div>

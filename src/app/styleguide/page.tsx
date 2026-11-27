@@ -54,7 +54,7 @@ export default function StyleguidePage() {
       <p className="text-sm font-medium uppercase tracking-[0.2em] text-marigold-600">
         Styleguide
       </p>
-      <h1 className="mt-3 text-4xl sm:text-5xl">Shri Haridas Bihari Foundation</h1>
+      <h1 className="mt-3 text-4xl sm:text-5xl">Shri Haridas Bihari Trust</h1>
       <p className="devanagari mt-4 text-2xl text-forest-700 sm:text-3xl">
         नमः कुञ्ज बिहारिण्यै, नमः कुञ्ज बिहारिणे।
         <br />
@@ -116,7 +116,7 @@ export default function StyleguidePage() {
               Devanagari display, Yatra One
             </p>
             <p className="devanagari mt-1 text-4xl text-saffron-600">
-              श्री हरिदास बिहारी फ़ाउंडेशन
+              श्री हरिदास बिहारी ट्रस्ट
             </p>
           </div>
           <div>

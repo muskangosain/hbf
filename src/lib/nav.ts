@@ -24,14 +24,14 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "About",
     hindi: "परिचय",
     title: "About Shri Haridas Bihari",
-    blurb: "Who Shri Haridas Bihari is, and the devotion the foundation carries forward.",
+    blurb: "Who Shri Haridas Bihari is, and the devotion the trust carries forward.",
   },
   {
     href: "/history",
     label: "History",
     hindi: "इतिहास",
-    title: "History of the Foundation",
-    blurb: "How the foundation began, and the path it has walked since.",
+    title: "History of the Trust",
+    blurb: "How the trust began, and the path it has walked since.",
   },
   {
     href: "/stories",
@@ -45,7 +45,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Sewa",
     hindi: "सेवा",
     title: "Sewa Offered",
-    blurb: "Ways to offer sewa to Thakur Ji through the foundation.",
+    blurb: "Ways to offer sewa to Thakur Ji through the trust.",
   },
   {
     href: "/temple",
@@ -66,7 +66,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Donate",
     hindi: "दान",
     title: "Donate",
-    blurb: "Support the foundation's sewa and charitable work.",
+    blurb: "Support the trust's sewa and charitable work.",
   },
 ] as const;
 

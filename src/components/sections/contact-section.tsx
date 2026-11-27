@@ -13,7 +13,7 @@ export function ContactSection() {
           <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
           <p className="mt-6 max-w-xl text-lg text-ink-500">
             For sewa, darshan guidance, or anything else, write to us. WhatsApp
-            is the quickest way to reach the foundation.
+            is the quickest way to reach the trust.
           </p>
 
           <dl className="mt-10 space-y-5">
@@ -55,7 +55,7 @@ export function ContactSection() {
 
         <div>
           <h3 className="font-display text-sm font-semibold tracking-[0.2em] text-marigold-600 uppercase">
-            Follow the foundation
+            Follow the trust
           </h3>
           <div className="mt-5">
             <SocialLinks variant="tile" />

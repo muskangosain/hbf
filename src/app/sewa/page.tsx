@@ -18,10 +18,10 @@ const item = NAV_ITEMS.find((i) => i.href === "/sewa")!;
 export const metadata: Metadata = {
   title: item.title,
   description:
-    "Offer bhog, shringar, aarti, pushp and festival sewa to Thakur Ji in your name, or sewa for devotees and those in need, through the foundation in Vrindavan.",
+    "Offer bhog, shringar, aarti, pushp and festival sewa to Thakur Ji in your name, or sewa for devotees and those in need, through the trust in Vrindavan.",
 };
 
-const GENERAL_MESSAGE = "Radhe Radhe 🙏 I would like to offer a sewa through the foundation. Please guide me.";
+const GENERAL_MESSAGE = "Radhe Radhe 🙏 I would like to offer a sewa through the trust. Please guide me.";
 
 const STEPS = [
   {
@@ -37,7 +37,7 @@ const STEPS = [
   {
     hindi: "सेवा अर्पित होती है",
     title: "Sewa is offered",
-    text: "The foundation confirms the date, shares how to send your offering, and performs the sewa in your name.",
+    text: "The trust confirms the date, shares how to send your offering, and performs the sewa in your name.",
   },
 ] as const;
 
@@ -47,7 +47,7 @@ export default function SewaPage() {
       <PageHeader
         hindi={item.hindi}
         title={item.title}
-        intro="Every sewa here is offered in your name through the foundation in Vrindavan: for Thakur Ji Maharaj, and for the devotees and people of Braj who need it most."
+        intro="Every sewa here is offered in your name through the trust in Vrindavan: for Thakur Ji Maharaj, and for the devotees and people of Braj who need it most."
       />
       <HowToOffer />
       <CategorySection category={THAKUR_JI_SEWA} tone="cream" />
@@ -72,7 +72,7 @@ function HowToOffer() {
           <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
           <p className="mt-6 max-w-md text-lg text-ink-500">
             There is no form to fill. Pick a sewa, send us a message, and the
-            foundation arranges the rest.
+            trust arranges the rest.
           </p>
           <div className="mt-8 grid max-w-sm grid-cols-2 gap-3">
             <a
@@ -223,7 +223,7 @@ function OtherSewa() {
             </h2>
             <p className="mt-5 max-w-xl text-lg text-cream-200">
               Any sewa a devotee wishes to offer, for Thakur Ji or for those in
-              need, the foundation will arrange as far as it is able. Tell us
+              need, the trust will arrange as far as it is able. Tell us
               what you have in mind.
             </p>
           </div>

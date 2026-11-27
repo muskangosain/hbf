@@ -16,7 +16,7 @@ export async function FounderBlogs() {
             <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
             <p className="mt-6 max-w-xl text-lg text-ink-500">
               Reflections on sewa, the mandir and life in Vrindavan, written by
-              the founder of the foundation.
+              the founder of the trust.
             </p>
           </div>
           <Link

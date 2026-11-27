@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { SITE, TAGLINE_BACKGROUND } from "@/lib/site";
 
-/** Section 2: the foundation's tagline over a background image. */
+/** Section 2: the trust's tagline over a background image. */
 export function TaglineBand() {
   return (
     <section className="relative isolate overflow-hidden border-y border-cream-300">
@@ -31,7 +31,7 @@ export function TaglineBand() {
           {SITE.tagline}
         </p>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-500">
-          In the devotional tradition of Swami Shri Haridas Ji, the foundation
+          In the devotional tradition of Swami Shri Haridas Ji, the trust
           serves Thakur Shri Banke Bihari Ji Maharaj and the people of Vrindavan
           through sewa, satsang and charitable work.
         </p>

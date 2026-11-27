@@ -5,7 +5,7 @@ import { getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Writing by the founder of Shri Haridas Bihari Foundation on sewa, the mandir and Vrindavan.",
+  description: "Writing by the founder of Shri Haridas Bihari Trust on sewa, the mandir and Vrindavan.",
 };
 
 export default async function BlogPage() {

@@ -1,7 +1,7 @@
 import { WhatsappIcon } from "@/components/icons";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/site";
 
-/** Section 5: WhatsApp community as the foundation's newsletter. */
+/** Section 5: WhatsApp community as the trust's newsletter. */
 export function WhatsappCommunity() {
   const href = WHATSAPP_COMMUNITY_URL;
 
@@ -22,7 +22,7 @@ export function WhatsappCommunity() {
             <p className="mt-5 max-w-xl text-lg text-cream-200">
               Festival announcements, darshan timing changes, new posts from the
               founder and sewa opportunities, straight to your phone. This is
-              the foundation&rsquo;s newsletter.
+              the trust&rsquo;s newsletter.
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream-300">
               <li className="flex items-center gap-2">

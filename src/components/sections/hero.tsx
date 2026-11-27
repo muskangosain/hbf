@@ -4,7 +4,7 @@ import { LotusMark } from "@/components/site-header";
 import { DONATE } from "@/lib/nav";
 import { HERO_IMAGE, SITE } from "@/lib/site";
 
-/** Section 1: full-bleed hero banner with an image slot and the foundation's name. */
+/** Section 1: full-bleed hero banner with an image slot and the trust's name. */
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-forest-900 text-cream-50">
