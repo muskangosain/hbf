@@ -24,6 +24,14 @@ type Props = {
   tone?: "light" | "dark";
 };
 
+/**
+ * Web links open in a new tab. mailto: and tel: must not, or the browser
+ * opens a blank tab and the hand-off to the mail or phone app can silently fail.
+ */
+function external(href: string) {
+  return /^https?:/i.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+}
+
 export function SocialLinks({ variant = "row", tone = "light" }: Props) {
   if (variant === "tile") {
     return (
@@ -41,8 +49,7 @@ export function SocialLinks({ variant = "row", tone = "light" }: Props) {
               {s.href ? (
                 <a
                   href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...external(s.href)}
                   aria-label={s.label}
                   className="flex flex-col items-center gap-2 rounded-xl border border-cream-300 bg-cream-50 px-3 py-5 text-forest-800 shadow-soft transition hover:-translate-y-0.5 hover:border-marigold-400 hover:text-forest-900 hover:shadow-lift"
                 >
@@ -81,13 +88,7 @@ export function SocialLinks({ variant = "row", tone = "light" }: Props) {
         return (
           <li key={s.key}>
             {s.href ? (
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className={live}
-              >
+              <a href={s.href} {...external(s.href)} aria-label={s.label} className={live}>
                 <Icon className="size-5" />
               </a>
             ) : (

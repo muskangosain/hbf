@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NAV_ITEMS } from "@/lib/nav";
-import { CONTACT, SITE } from "@/lib/site";
+import { CONTACT, SITE, WHATSAPP_CHAT_URL } from "@/lib/site";
 import { CopyrightBar } from "./copyright-bar";
 import { SocialLinks } from "./social-links";
 
@@ -55,13 +55,33 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-2.5 text-[0.95rem] text-cream-300">
             <li>{SITE.address}</li>
             <li className={CONTACT.phones.length ? "" : "text-cream-300/60"}>
-              Phone: {CONTACT.phones.length ? CONTACT.phones.join(" · ") : "to be added"}
+              Phone:{" "}
+              {CONTACT.phones.length
+                ? CONTACT.phones.map((phone, i) => (
+                    <span key={phone}>
+                      {i > 0 && " · "}
+                      <FooterLink href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</FooterLink>
+                    </span>
+                  ))
+                : "to be added"}
             </li>
             <li className={CONTACT.email ? "" : "text-cream-300/60"}>
-              Email: {CONTACT.email || "to be added"}
+              Email:{" "}
+              {CONTACT.email ? (
+                <FooterLink href={`mailto:${CONTACT.email}`}>{CONTACT.email}</FooterLink>
+              ) : (
+                "to be added"
+              )}
             </li>
             <li className={CONTACT.whatsapp ? "" : "text-cream-300/60"}>
-              WhatsApp: {CONTACT.whatsapp || "to be added"}
+              WhatsApp:{" "}
+              {CONTACT.whatsapp ? (
+                <FooterLink href={WHATSAPP_CHAT_URL} external>
+                  {CONTACT.whatsapp}
+                </FooterLink>
+              ) : (
+                "to be added"
+              )}
             </li>
           </ul>
         </div>
@@ -78,5 +98,25 @@ export function SiteFooter() {
 
       <CopyrightBar />
     </footer>
+  );
+}
+
+function FooterLink({
+  href,
+  external,
+  children,
+}: {
+  href: string;
+  external?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="text-cream-100 underline decoration-cream-300/40 underline-offset-4 transition hover:text-marigold-200 hover:decoration-marigold-200"
+    >
+      {children}
+    </a>
   );
 }
