@@ -48,6 +48,14 @@ export const CONTACT: Contact = {
 /** Direct chat link to the foundation's WhatsApp number. */
 export const WHATSAPP_CHAT_URL = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`;
 
+/** Chat link that opens with `message` already typed in. */
+export function whatsappChatUrl(message: string) {
+  return `${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(message)}`;
+}
+
+/** tel: link for the foundation's call number. */
+export const CALL_URL = `tel:${CONTACT.phones[0].replace(/\s/g, "")}`;
+
 /** WhatsApp community invite link for the newsletter. Empty until provided. */
 export const WHATSAPP_COMMUNITY_URL: string = "";
 
