@@ -98,7 +98,7 @@ function HowToOffer() {
           {STEPS.map((step, i) => (
             <li
               key={step.title}
-              className="rounded-card border border-border bg-cream-50 p-6 shadow-soft"
+              className="grid grid-rows-subgrid row-span-4 gap-y-0 rounded-card border border-border bg-cream-50 p-6 shadow-soft"
             >
               <span className="font-display text-sm font-semibold tracking-[0.2em] text-marigold-600">
                 0{i + 1}
