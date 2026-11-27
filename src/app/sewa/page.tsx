@@ -36,7 +36,7 @@ const STEPS = [
   },
   {
     hindi: "सेवा अर्पित होती है",
-    title: "The sewa is offered",
+    title: "Sewa is offered",
     text: "The foundation confirms the date, shares how to send your offering, and performs the sewa in your name.",
   },
 ] as const;
