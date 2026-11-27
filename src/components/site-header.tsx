@@ -24,7 +24,7 @@ export function SiteHeader() {
               {SITE.wordmarkHindi}
             </span>
             <span className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-forest-800">
-              Foundation
+              Trust
             </span>
           </span>
         </Link>

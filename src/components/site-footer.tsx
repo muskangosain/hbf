@@ -21,7 +21,7 @@ export function SiteFooter() {
             <div className="leading-none">
               <p className="devanagari text-xl text-marigold-300">{SITE.wordmarkHindi}</p>
               <p className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-cream-100">
-                Foundation
+                Trust
               </p>
             </div>
           </div>

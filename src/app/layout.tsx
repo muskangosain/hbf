@@ -28,13 +28,13 @@ const yatra = Yatra_One({
 
 export const metadata: Metadata = {
   title: {
-    default: "Shri Haridas Bihari Foundation",
-    template: "%s | Shri Haridas Bihari Foundation",
+    default: "Shri Haridas Bihari Trust",
+    template: "%s | Shri Haridas Bihari Trust",
   },
   description:
-    "Shri Haridas Bihari Foundation, Vrindavan. Seva, satsang, katha and charitable work in the devotional tradition of Swami Shri Haridas Ji and Thakur Shri Banke Bihari Ji Maharaj.",
+    "Shri Haridas Bihari Trust, Vrindavan. Seva, satsang, katha and charitable work in the devotional tradition of Swami Shri Haridas Ji and Thakur Shri Banke Bihari Ji Maharaj.",
   keywords: [
-    "Shri Haridas Bihari Foundation",
+    "Shri Haridas Bihari Trust",
     "Vrindavan",
     "Banke Bihari",
     "Swami Haridas",

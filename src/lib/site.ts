@@ -4,8 +4,8 @@
  */
 
 export const SITE = {
-  name: "Shri Haridas Bihari Foundation",
-  nameHindi: "श्री हरिदास बिहारी फ़ाउंडेशन",
+  name: "Shri Haridas Bihari Trust",
+  nameHindi: "श्री हरिदास बिहारी ट्रस्ट",
   wordmarkHindi: "श्री हरिदास बिहारी",
   tagline: "Seva, satsang and service in Vrindavan",
   taglineHindi: "सेवा, सत्संग और समर्पण",
@@ -45,7 +45,7 @@ export const CONTACT: Contact = {
   whatsapp: "+91 88994 45522",
 };
 
-/** Direct chat link to the foundation's WhatsApp number. */
+/** Direct chat link to the trust's WhatsApp number. */
 export const WHATSAPP_CHAT_URL = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`;
 
 /** Chat link that opens with `message` already typed in. */
@@ -53,7 +53,7 @@ export function whatsappChatUrl(message: string) {
   return `${WHATSAPP_CHAT_URL}?text=${encodeURIComponent(message)}`;
 }
 
-/** tel: link for the foundation's call number. */
+/** tel: link for the trust's call number. */
 export const CALL_URL = `tel:${CONTACT.phones[0].replace(/\s/g, "")}`;
 
 /** WhatsApp community invite link for the newsletter. Empty until provided. */
