@@ -74,22 +74,24 @@ function HowToOffer() {
             There is no form to fill. Pick a sewa, send us a message, and the
             foundation arranges the rest.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 grid max-w-sm grid-cols-2 gap-3">
             <a
               href={whatsappChatUrl(GENERAL_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-marigold-400 px-6 py-3 font-semibold text-ink-900 shadow-soft transition hover:bg-marigold-500"
+              aria-label={`WhatsApp ${CONTACT.whatsapp}`}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-marigold-400 px-6 py-3 font-semibold text-ink-900 shadow-soft transition hover:bg-marigold-500"
             >
               <WhatsappIcon className="size-5" />
-              WhatsApp {CONTACT.whatsapp}
+              WhatsApp
             </a>
             <a
               href={CALL_URL}
-              className="inline-flex items-center gap-2 rounded-full bg-forest-700 px-6 py-3 font-semibold text-cream-50 shadow-soft transition hover:bg-forest-800"
+              aria-label={`Call ${CONTACT.phones[0]}`}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-forest-700 px-6 py-3 font-semibold text-cream-50 shadow-soft transition hover:bg-forest-800"
             >
               <PhoneIcon className="size-5" />
-              Call {CONTACT.phones[0]}
+              Call
             </a>
           </div>
         </div>
@@ -225,22 +227,24 @@ function OtherSewa() {
               what you have in mind.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
+          <div className="grid max-w-sm grid-cols-2 gap-3 lg:ml-auto lg:w-full">
             <a
               href={whatsappChatUrl(GENERAL_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-full bg-marigold-400 px-7 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
+              aria-label={`WhatsApp ${CONTACT.whatsapp}`}
+              className="inline-flex items-center justify-center gap-3 rounded-full bg-marigold-400 px-7 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
             >
               <WhatsappIcon className="size-6" />
-              Write on WhatsApp
+              WhatsApp
             </a>
             <a
               href={CALL_URL}
-              className="inline-flex items-center gap-3 rounded-full bg-cream-50 px-7 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200"
+              aria-label={`Call ${CONTACT.phones[0]}`}
+              className="inline-flex items-center justify-center gap-3 rounded-full bg-cream-50 px-7 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200"
             >
               <PhoneIcon className="size-6" />
-              Call us
+              Call
             </a>
           </div>
         </div>
