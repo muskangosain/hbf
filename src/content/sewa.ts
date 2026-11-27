@@ -262,14 +262,14 @@ export const THAKUR_JI_SEWA: SewaCategory = {
   ],
 };
 
-/** Sewa the foundation carries out for devotees and those in need. */
+/** Sewa the trust carries out for devotees and those in need. */
 export const MANAVTA_SEWA: SewaCategory = {
   id: "manavta",
   hindi: "भक्तों व पीड़ित मानवता की सेवाएं",
   hindiShort: "मानवता की सेवा",
   title: "Sewa for devotees and those in need",
   intro:
-    "Beyond the temple, the foundation serves the devotees who come to Vrindavan and the people of Braj who have the least: water and food, clothing for the season, and aid for those who cannot afford it. Each of these also goes out in your name.",
+    "Beyond the temple, the trust serves the devotees who come to Vrindavan and the people of Braj who have the least: water and food, clothing for the season, and aid for those who cannot afford it. Each of these also goes out in your name.",
   groups: [
     {
       id: "anna-jal",
@@ -387,7 +387,7 @@ export const SEWA_CAMPS = {
   hindi: "नेत्र एवं स्वास्थ्य परीक्षण शिविर",
   title: "Eye and health check-up camps",
   about:
-    "On special occasions the foundation holds eye and general health check-up camps, and other sewa camps, as far as its means allow. Write to us if you would like to support one.",
+    "On special occasions the trust holds eye and general health check-up camps, and other sewa camps, as far as its means allow. Write to us if you would like to support one.",
 } as const;
 
 export const SEWA_CATEGORIES = [THAKUR_JI_SEWA, MANAVTA_SEWA] as const;

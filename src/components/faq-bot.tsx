@@ -23,8 +23,8 @@ const GREETING: Message = {
 };
 
 const FALLBACK = {
-  text: "I don't have an answer for that yet. Try one of the trending questions, or message the foundation on WhatsApp and we'll reply personally.",
-  textHi: "इसका उत्तर अभी मेरे पास नहीं है। ऊपर दिए प्रश्नों में से चुनें, या फ़ाउंडेशन को WhatsApp पर संदेश भेजें, हम स्वयं उत्तर देंगे।",
+  text: "I don't have an answer for that yet. Try one of the trending questions, or message the trust on WhatsApp and we'll reply personally.",
+  textHi: "इसका उत्तर अभी मेरे पास नहीं है। ऊपर दिए प्रश्नों में से चुनें, या ट्रस्ट को WhatsApp पर संदेश भेजें, हम स्वयं उत्तर देंगे।",
 };
 
 const trending = TRENDING_IDS.map((id) => FAQS.find((f) => f.id === id)).filter(
@@ -70,7 +70,7 @@ export function FaqBot() {
         </span>
         <div className="leading-tight">
           <p className="font-display font-semibold">Sewa Sahayak</p>
-          <p className="text-xs text-cream-300">Answers from the foundation&rsquo;s own notes</p>
+          <p className="text-xs text-cream-300">Answers from the trust&rsquo;s own notes</p>
         </div>
       </div>
 

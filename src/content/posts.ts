@@ -20,7 +20,7 @@ export type Post = {
   body: readonly string[];
 };
 
-export const AUTHOR = "Founder, Shri Haridas Bihari Foundation";
+export const AUTHOR = "Founder, Shri Haridas Bihari Trust";
 
 export const POSTS: readonly Post[] = [
   {
@@ -53,7 +53,7 @@ export const POSTS: readonly Post[] = [
     body: [
       "People sometimes think sewa means the big offerings: a grand bhog, a new shringar, a donation with a plaque. Those are welcome, and they matter. But the sewa I was taught starts much smaller.",
       "It starts with noticing. Noticing that the flowers at the threshold have wilted. Noticing the elderly woman who has been standing in the queue for an hour and cannot see over the crowd. Noticing that a child has lost his family in the rush and is too frightened to cry.",
-      "Through the foundation we try to make that kind of sewa possible for people who cannot be in Vrindavan every day. When you sponsor bhog or shringar, we offer it in your name. When you support our satsang, you are sitting in it with us. That is what the Sewa page is for.",
+      "Through the trust we try to make that kind of sewa possible for people who cannot be in Vrindavan every day. When you sponsor bhog or shringar, we offer it in your name. When you support our satsang, you are sitting in it with us. That is what the Sewa page is for.",
       "This is a placeholder post. The founder's own writing will replace it once the blog is connected.",
     ],
   },
@@ -62,14 +62,14 @@ export const POSTS: readonly Post[] = [
     title: "Preparing for Bihar Panchami",
     titleHi: "बिहार पंचमी की तैयारी",
     excerpt:
-      "Bihar Panchami is the day Thakur Ji appeared to Swami Shri Haridas Ji in Nidhivan. Here is how the foundation prepares for it, and how you can take part wherever you are.",
+      "Bihar Panchami is the day Thakur Ji appeared to Swami Shri Haridas Ji in Nidhivan. Here is how the trust prepares for it, and how you can take part wherever you are.",
     date: "2026-10-05",
     dateLabel: "5 October 2026",
     readingMinutes: 3,
     author: AUTHOR,
     body: [
       "Margashirsha Shukla Panchami is the appearance day of Thakur Shri Banke Bihari Ji. In 2026 it falls on Monday, 14 December. For the sewayats it is the most intimate festival of the year, more so even than Holi or Janmashtami.",
-      "In the days before, the procession route from Nidhivan to the mandir is cleaned and decorated. Samaj gayan, the singing of Swami Haridas Ji's compositions, continues late into the night. The foundation arranges prasad distribution along the route and helps elderly devotees find a place to sit.",
+      "In the days before, the procession route from Nidhivan to the mandir is cleaned and decorated. Samaj gayan, the singing of Swami Haridas Ji's compositions, continues late into the night. The trust arranges prasad distribution along the route and helps elderly devotees find a place to sit.",
       "If you cannot be in Vrindavan, you can still take part: sponsor a share of the prasad, or join the WhatsApp community for the live updates and photographs on the day.",
       "This is a placeholder post. The founder's own writing will replace it once the blog is connected.",
     ],
