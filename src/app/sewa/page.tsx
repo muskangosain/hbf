@@ -86,7 +86,7 @@ function HowToOffer() {
             </a>
             <a
               href={CALL_URL}
-              className="inline-flex items-center gap-2 rounded-full border border-forest-700 px-6 py-3 font-semibold text-forest-800 transition hover:bg-forest-50"
+              className="inline-flex items-center gap-2 rounded-full bg-forest-700 px-6 py-3 font-semibold text-cream-50 shadow-soft transition hover:bg-forest-800"
             >
               <PhoneIcon className="size-5" />
               Call {CONTACT.phones[0]}
@@ -237,7 +237,7 @@ function OtherSewa() {
             </a>
             <a
               href={CALL_URL}
-              className="inline-flex items-center gap-3 rounded-full border border-cream-200/50 px-7 py-4 text-lg font-semibold text-cream-50 transition hover:bg-forest-700"
+              className="inline-flex items-center gap-3 rounded-full bg-cream-50 px-7 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200"
             >
               <PhoneIcon className="size-6" />
               Call us
