@@ -61,8 +61,11 @@ export const WHATSAPP_COMMUNITY_URL: string = "";
 
 export type ImageAsset = { src: string; alt: string };
 
-/** Hero banner image. `null` renders the placeholder frame. */
-export const HERO_IMAGE: ImageAsset | null = null;
+/** Hero banner image. `null` renders the placeholder frame. Source: public/hero-original.jpeg. */
+export const HERO_IMAGE: ImageAsset | null = {
+  src: "/hero.jpg",
+  alt: "Painting of Swami Shri Haridas Ji playing the tanpura with Thakur Shri Banke Bihari Ji, seated in a Vrindavan grove between Goswami Hit Harivansh Mahaprabhu Ji and Swami Hariram Vyas Ji.",
+};
 
 /** Background PNG for the tagline band. `null` renders the placeholder pattern. */
 export const TAGLINE_BACKGROUND: ImageAsset | null = null;

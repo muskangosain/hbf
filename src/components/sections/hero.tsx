@@ -32,7 +32,7 @@ export function Hero() {
           <br />
           {SITE.shloka[1]}
         </p>
-        <h1 className="mt-6 max-w-4xl text-4xl text-cream-50 sm:text-6xl lg:text-7xl">
+        <h1 className="mt-6 max-w-xl text-4xl text-cream-50 sm:text-5xl lg:text-6xl">
           {SITE.name}
         </h1>
         <p className="mt-5 max-w-xl text-lg text-cream-200 sm:text-xl">{SITE.tagline}.</p>
