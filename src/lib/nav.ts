@@ -72,3 +72,9 @@ export const NAV_ITEMS: readonly NavItem[] = [
 
 export const DONATE = NAV_ITEMS[NAV_ITEMS.length - 1];
 export const MENU_ITEMS = NAV_ITEMS.filter((item) => item.href !== "/donate");
+
+/** Whether a nav item is the current page. Home matches only exactly. */
+export function isActiveHref(href: NavItem["href"], pathname: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}

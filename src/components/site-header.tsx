@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DONATE, MENU_ITEMS } from "@/lib/nav";
+import { Suspense } from "react";
+import { DONATE } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { MobileNav } from "./mobile-nav";
+import { DesktopNavLinks, DesktopNavList } from "./nav-links";
 
 export function SiteHeader() {
   return (
@@ -28,19 +30,9 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {MENU_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group relative rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-forest-800 transition hover:text-forest-900"
-            >
-              {item.label}
-              <span
-                aria-hidden
-                className="absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-marigold-400 transition-transform duration-300 group-hover:scale-x-100"
-              />
-            </Link>
-          ))}
+          <Suspense fallback={<DesktopNavList />}>
+            <DesktopNavLinks />
+          </Suspense>
           <Link
             href={DONATE.href}
             className="ml-3 rounded-full bg-marigold-400 px-5 py-2.5 text-[0.95rem] font-semibold text-ink-900 shadow-soft transition hover:bg-marigold-500"

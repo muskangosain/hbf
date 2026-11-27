@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { DONATE, MENU_ITEMS } from "@/lib/nav";
+import { Suspense, useEffect, useState } from "react";
+import { DONATE } from "@/lib/nav";
+import { MobileNavLinks, MobileNavList } from "./nav-links";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
@@ -56,20 +58,9 @@ export function MobileNav() {
           className="absolute inset-x-0 top-full border-b border-cream-300 bg-cream-100 shadow-lift"
         >
           <nav aria-label="Mobile" className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
-            <ul className="divide-y divide-cream-300">
-              {MENU_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-baseline justify-between py-3.5 text-lg font-medium text-forest-800"
-                  >
-                    <span>{item.label}</span>
-                    <span className="devanagari text-base text-earth-500">{item.hindi}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Suspense fallback={<MobileNavList onNavigate={close} />}>
+              <MobileNavLinks onNavigate={close} />
+            </Suspense>
             <Link
               href={DONATE.href}
               onClick={() => setOpen(false)}
