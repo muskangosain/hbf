@@ -141,18 +141,19 @@ function VideosGrid() {
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       {GALLERY_VIDEOS.map((video) => (
-        <figure key={video.youtubeId} className="overflow-hidden rounded-xl bg-forest-900 shadow-soft">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
-            title={video.title}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="aspect-video w-full"
-          />
+        <figure key={video.src} className="overflow-hidden rounded-xl bg-forest-900 shadow-soft">
+          {/* preload="none" keeps the page light: only the poster loads until play is pressed. */}
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={video.poster}
+            className="aspect-video w-full bg-forest-900"
+          >
+            <source src={video.src} type="video/mp4" />
+          </video>
           <figcaption className="px-4 py-3 text-sm text-cream-200">{video.title}</figcaption>
         </figure>
       ))}

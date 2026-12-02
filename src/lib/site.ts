@@ -111,7 +111,13 @@ export const GALLERY_IMAGES: readonly ImageAsset[] = [
   },
 ];
 
-export type VideoAsset = { youtubeId: string; title: string };
+export type VideoAsset = {
+  /** MP4 under public/, H.264 so it plays everywhere. */
+  src: string;
+  /** Still frame shown until the visitor presses play. */
+  poster: string;
+  title: string;
+};
 
-/** Gallery videos as YouTube IDs. Empty renders placeholder tiles. */
+/** Gallery videos hosted with the site. Empty renders placeholder tiles. */
 export const GALLERY_VIDEOS: readonly VideoAsset[] = [];
