@@ -4,7 +4,14 @@ import { CopyButton } from "@/components/copy-button";
 import { DonateUpi } from "@/components/donate-upi";
 import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
-import { BANK, CAUSES, IN_PERSON, type BankDetails } from "@/content/donate";
+import {
+  BANK,
+  CAUSES,
+  IN_PERSON,
+  TAX_NOTE,
+  receiptMessage,
+  type BankDetails,
+} from "@/content/donate";
 import { NAV_ITEMS } from "@/lib/nav";
 import { CALL_URL, CONTACT, whatsappChatUrl } from "@/lib/site";
 
@@ -26,7 +33,55 @@ export default function DonatePage() {
       />
       <Causes />
       <WaysToGive />
+      <AfterDonate />
     </>
+  );
+}
+
+function AfterDonate() {
+  return (
+    <section className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden rounded-card bg-forest-800 px-6 py-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:py-16">
+        <span
+          aria-hidden
+          className="devanagari absolute -right-4 -bottom-14 hidden text-[12rem] leading-none text-forest-700/40 select-none lg:block"
+        >
+          दान
+        </span>
+        <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <p className="devanagari text-2xl text-marigold-300">दान के बाद</p>
+            <h2 className="mt-2 text-3xl text-cream-50 sm:text-4xl">After you donate</h2>
+            <p className="mt-5 max-w-xl text-lg text-cream-200">
+              Send your payment screenshot on WhatsApp with your name, and the
+              sewa you would like it used for if you have one in mind. The
+              trust confirms every donation and sends a receipt.
+            </p>
+            {TAX_NOTE && <p className="mt-4 max-w-xl text-sm text-cream-200/80">{TAX_NOTE}</p>}
+          </div>
+          <div className="grid max-w-sm grid-cols-2 gap-3 lg:ml-auto lg:w-full">
+            <a
+              href={whatsappChatUrl(receiptMessage())}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${CONTACT.whatsapp}`}
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-marigold-400 px-5 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300 sm:px-7"
+            >
+              <WhatsappIcon className="size-6 shrink-0" />
+              WhatsApp
+            </a>
+            <a
+              href={CALL_URL}
+              aria-label={`Call ${CONTACT.phones[0]}`}
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-cream-50 px-5 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200 sm:px-7"
+            >
+              <PhoneIcon className="size-6 shrink-0" />
+              Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
