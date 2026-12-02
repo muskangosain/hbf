@@ -77,8 +77,39 @@ export const HERO_IMAGE: ImageAsset | null = {
 /** Background PNG for the tagline band. `null` renders the placeholder pattern. */
 export const TAGLINE_BACKGROUND: ImageAsset | null = null;
 
-/** Gallery images. Empty renders placeholder tiles. */
-export const GALLERY_IMAGES: readonly ImageAsset[] = [];
+/** Gallery images; the first leads as a wide tile. Empty renders placeholder tiles. */
+export const GALLERY_IMAGES: readonly ImageAsset[] = [
+  {
+    src: "/gallery/bhandara.jpg",
+    alt: "Devotees seated in rows on the floor of the trust's hall as a bhandara meal is served.",
+  },
+  {
+    src: "/gallery/bhog.jpg",
+    alt: "Trays of peda and dry fruits laid out beside a lit diya as bhog is prepared for Thakur Ji.",
+  },
+  {
+    src: "/gallery/vastra-vitaran.jpg",
+    alt: "Shawls and warm clothing handed to families from the back of a van on a winter morning.",
+  },
+  {
+    src: "/gallery/prasad.jpg",
+    alt: "A box of prasad placed in the hands of an elderly devotee at an evening gathering.",
+    position: "50% 55%",
+  },
+  {
+    src: "/gallery/pathshala.jpg",
+    alt: "Children sitting on a mat with their books during a lesson in a village classroom.",
+  },
+  {
+    src: "/gallery/vivah.jpg",
+    alt: "A bride and groom with their family at a wedding ceremony.",
+    position: "50% 40%",
+  },
+  {
+    src: "/gallery/udghatan-1997.jpg",
+    alt: "A young speaker at the microphone before a garlanded Ganesh image at the inauguration of a temple clean-up sewa, 16 April 1997.",
+  },
+];
 
 export type VideoAsset = { youtubeId: string; title: string };
 
