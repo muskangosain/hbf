@@ -1,16 +1,121 @@
 import type { Metadata } from "next";
-import { ComingSoon, PageHeader } from "@/components/page-header";
+import type { ReactNode } from "react";
+import { PageHeader } from "@/components/page-header";
+import {
+  FOUNDED_YEAR,
+  FOUNDER,
+  FOUNDING,
+  REGISTERED_NAME,
+  SALUTATION,
+  type Chapter,
+} from "@/content/history";
 import { NAV_ITEMS } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/history")!;
 
-export const metadata: Metadata = { title: item.title, description: item.blurb };
+export const metadata: Metadata = {
+  title: item.title,
+  description: `How ${SITE.name} was founded in Vrindavan in ${FOUNDED_YEAR} by ${FOUNDER.name}, and the sewa that has filled the years since.`,
+};
 
 export default function HistoryPage() {
   return (
     <>
-      <PageHeader hindi={item.hindi} title={item.title} intro={item.blurb} />
-      <ComingSoon what={item.title} />
+      <PageHeader
+        hindi={item.hindi}
+        title={item.title}
+        intro="The story of the trust in the founder's own words: how it began in Vrindavan, and the sewa that has filled the years since."
+      />
+      <Founding />
     </>
+  );
+}
+
+function Founding() {
+  return (
+    <ChapterSection chapter={FOUNDING} tone="cream" opening={SALUTATION}>
+      <dl className="mt-12 grid gap-4 sm:grid-cols-3">
+        <Fact hindi="स्थापना वर्ष" label="Founded">
+          <span className="font-display text-3xl font-semibold text-forest-800">
+            {FOUNDED_YEAR}
+          </span>
+          <span className="mt-1 block text-[0.95rem] text-ink-500">{SITE.address}</span>
+        </Fact>
+        <Fact hindi="संस्थापक" label="Founder">
+          <span className="font-display text-xl font-semibold text-forest-800">
+            {FOUNDER.name}
+          </span>
+          <span className="mt-1 block text-[0.95rem] text-ink-500">{FOUNDER.roles}</span>
+        </Fact>
+        <Fact hindi="पंजीकृत नाम" label="Registered as">
+          <span lang="hi" className="text-xl font-medium text-forest-800">
+            {REGISTERED_NAME.hindi}
+          </span>
+          <span className="mt-1 block text-[0.95rem] text-ink-500">{REGISTERED_NAME.name}</span>
+        </Fact>
+      </dl>
+    </ChapterSection>
+  );
+}
+
+function Fact({ hindi, label, children }: { hindi: string; label: string; children: ReactNode }) {
+  return (
+    <div className="rounded-card border border-border bg-cream-50 p-6 shadow-soft">
+      <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="devanagari text-lg text-saffron-600">{hindi}</span>
+        <span className="text-sm font-medium tracking-wide text-earth-500">{label}</span>
+      </dt>
+      <dd className="mt-3">{children}</dd>
+    </div>
+  );
+}
+
+/** A chapter of the founder's text with its English rendering alongside. */
+function ChapterSection({
+  chapter,
+  tone,
+  opening,
+  children,
+}: {
+  chapter: Chapter;
+  tone: "cream" | "paper";
+  /** Salutation line shown above the founder's words. */
+  opening?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section
+      id={chapter.id}
+      className={`scroll-mt-24 border-t border-cream-300 ${tone === "cream" ? "bg-cream-50/60" : ""}`}
+    >
+      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{chapter.hindi}</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl">{chapter.title}</h2>
+            <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          </div>
+
+          <div>
+            {opening && (
+              <p lang="hi" className="devanagari mb-5 text-xl text-earth-500">
+                {opening}
+              </p>
+            )}
+            <p
+              lang="hi"
+              className="border-l-4 border-marigold-400 pl-5 text-xl leading-relaxed text-forest-900 sm:pl-6 sm:text-2xl sm:leading-relaxed"
+            >
+              {chapter.text}
+            </p>
+            <p lang="en" className="mt-8 max-w-2xl text-lg text-ink-500">
+              {chapter.english}
+            </p>
+            {children}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
