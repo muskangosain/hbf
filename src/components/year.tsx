@@ -15,3 +15,9 @@ export function Year() {
   const year = useSyncExternalStore(subscribe, getYear, getServerYear);
   return <>{year}</>;
 }
+
+/** Whole years elapsed since `from`, with the same fixed prerender value as `Year`. */
+export function YearsSince({ from }: { from: number }) {
+  const year = useSyncExternalStore(subscribe, getYear, getServerYear);
+  return <>{year - from}</>;
+}

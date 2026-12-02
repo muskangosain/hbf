@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/page-header";
+import { YearsSince } from "@/components/year";
 import {
   FOUNDED_YEAR,
   FOUNDER,
   FOUNDING,
   REGISTERED_NAME,
   SALUTATION,
+  SERVED,
+  YEARS_OF_SEWA,
   type Chapter,
 } from "@/content/history";
 import { NAV_ITEMS } from "@/lib/nav";
@@ -28,6 +32,7 @@ export default function HistoryPage() {
         intro="The story of the trust in the founder's own words: how it began in Vrindavan, and the sewa that has filled the years since."
       />
       <Founding />
+      <YearsOfSewa />
     </>
   );
 }
@@ -59,6 +64,38 @@ function Founding() {
   );
 }
 
+function YearsOfSewa() {
+  return (
+    <ChapterSection chapter={YEARS_OF_SEWA} tone="paper">
+      <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-card border border-border bg-cream-50 p-6 shadow-soft sm:p-8">
+        <p className="font-display text-6xl leading-none font-semibold text-forest-800 sm:text-7xl">
+          <YearsSince from={FOUNDED_YEAR} />
+        </p>
+        <div>
+          <p className="devanagari text-xl text-saffron-600">{FOUNDED_YEAR} से निरंतर सेवा</p>
+          <p className="text-lg text-ink-500">years of sewa, and counting.</p>
+        </div>
+      </div>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+        {SERVED.map((who) => (
+          <li key={who.title} className="rounded-card border border-border bg-cream-50 p-6 shadow-soft">
+            <p className="devanagari text-lg text-saffron-600">{who.hindi}</p>
+            <h3 className="mt-1 text-xl">{who.title}</h3>
+            <p className="mt-3 text-[0.95rem] text-ink-500">{who.text}</p>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/sewa"
+        className="mt-8 inline-flex items-center gap-2 font-semibold text-forest-800 underline decoration-marigold-400 decoration-2 underline-offset-4 transition hover:text-forest-600"
+      >
+        See the sewa offered today
+        <span aria-hidden>→</span>
+      </Link>
+    </ChapterSection>
+  );
+}
+
 function Fact({ hindi, label, children }: { hindi: string; label: string; children: ReactNode }) {
   return (
     <div className="rounded-card border border-border bg-cream-50 p-6 shadow-soft">
@@ -69,6 +106,13 @@ function Fact({ hindi, label, children }: { hindi: string; label: string; childr
       <dd className="mt-3">{children}</dd>
     </div>
   );
+}
+
+/** Replaces `{years}` in the founder's text with the years since founding. */
+function withYears(text: string) {
+  return text
+    .split("{years}")
+    .flatMap((part, i) => (i === 0 ? [part] : [<YearsSince key={i} from={FOUNDED_YEAR} />, part]));
 }
 
 /** A chapter of the founder's text with its English rendering alongside. */
@@ -107,10 +151,10 @@ function ChapterSection({
               lang="hi"
               className="border-l-4 border-marigold-400 pl-5 text-xl leading-relaxed text-forest-900 sm:pl-6 sm:text-2xl sm:leading-relaxed"
             >
-              {chapter.text}
+              {withYears(chapter.text)}
             </p>
             <p lang="en" className="mt-8 max-w-2xl text-lg text-ink-500">
-              {chapter.english}
+              {withYears(chapter.english)}
             </p>
             {children}
           </div>
