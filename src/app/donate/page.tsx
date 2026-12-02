@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CopyButton } from "@/components/copy-button";
 import { DonateUpi } from "@/components/donate-upi";
+import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
-import { CAUSES } from "@/content/donate";
+import { BANK, CAUSES, IN_PERSON, type BankDetails } from "@/content/donate";
 import { NAV_ITEMS } from "@/lib/nav";
+import { CALL_URL, CONTACT, whatsappChatUrl } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/donate")!;
 
@@ -45,8 +48,92 @@ function WaysToGive() {
             <DonateUpi />
           </div>
         </div>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
+          <div>
+            <SubHeading hindi="बैंक ट्रांसफ़र" title="Bank transfer" />
+            <p className="mt-2 max-w-xl text-ink-500">
+              NEFT, IMPS or RTGS from any bank, including from outside India.
+              Copy each detail with one tap.
+            </p>
+            <BankCard />
+          </div>
+          <div>
+            <SubHeading hindi={IN_PERSON.hindi} title={IN_PERSON.title} />
+            <p className="mt-2 text-ink-500">{IN_PERSON.text}</p>
+            <InPersonCard />
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+const BANK_ROWS: { key: keyof BankDetails; label: string }[] = [
+  { key: "accountName", label: "Account name" },
+  { key: "bank", label: "Bank" },
+  { key: "accountNumber", label: "Account no." },
+  { key: "ifsc", label: "IFSC" },
+  { key: "branch", label: "Branch" },
+];
+
+function BankCard() {
+  return (
+    <dl className="mt-6 divide-y divide-cream-300 rounded-card border border-border bg-cream-50 shadow-soft">
+      {BANK_ROWS.map(({ key, label }) => {
+        const value = BANK?.[key];
+        return (
+          <div key={key} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-6 py-4">
+            <dt className="w-32 shrink-0 text-sm font-semibold tracking-wide text-ink-300 uppercase">
+              {label}
+            </dt>
+            <dd className="flex flex-1 items-center justify-between gap-3">
+              {value ? (
+                <>
+                  <span className="font-medium text-forest-800">{value}</span>
+                  <CopyButton text={value} label={label} />
+                </>
+              ) : (
+                <span className="text-ink-300">To be added</span>
+              )}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+function InPersonCard() {
+  return (
+    <div className="mt-6 rounded-card border border-border bg-cream-50 p-6 shadow-soft">
+      <p className="text-[0.95rem] text-ink-500">
+        Tell us when you plan to come, or send a photo of the cheque, and the
+        trust will confirm receipt.
+      </p>
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        <a
+          href={whatsappChatUrl(
+            "Radhe Radhe 🙏 I would like to donate by cheque or in person. Please guide me.",
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`WhatsApp ${CONTACT.whatsapp}`}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-marigold-400 px-5 py-3 font-semibold text-ink-900 shadow-soft transition hover:bg-marigold-500"
+        >
+          <WhatsappIcon className="size-5" />
+          WhatsApp
+        </a>
+        <a
+          href={CALL_URL}
+          aria-label={`Call ${CONTACT.phones[0]}`}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-forest-700 px-5 py-3 font-semibold text-cream-50 shadow-soft transition hover:bg-forest-800"
+        >
+          <PhoneIcon className="size-5" />
+          Call
+        </a>
+      </div>
+    </div>
   );
 }
 
