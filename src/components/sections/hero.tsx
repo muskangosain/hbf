@@ -27,10 +27,8 @@ export function Hero() {
       />
 
       <div className="relative mx-auto flex min-h-[clamp(560px,78vh,920px)] w-full max-w-7xl flex-col justify-end px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pb-24">
-        <p className="devanagari text-xl leading-relaxed text-marigold-300 sm:text-2xl lg:text-3xl">
-          {SITE.shloka[0]}
-          <br />
-          {SITE.shloka[1]}
+        <p className="devanagari max-w-3xl text-xl leading-relaxed text-marigold-300 sm:text-2xl lg:text-3xl">
+          {SITE.slogan}
         </p>
         <h1 className="mt-6 max-w-xl text-4xl text-cream-50 sm:text-5xl lg:text-6xl">
           {SITE.name}

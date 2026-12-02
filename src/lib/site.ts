@@ -9,6 +9,8 @@ export const SITE = {
   wordmarkHindi: "श्री हरिदास बिहारी",
   tagline: "Seva, satsang and service in Vrindavan",
   taglineHindi: "सेवा, सत्संग और समर्पण",
+  /** Founder's slogan, shown above the name in the hero. */
+  slogan: "भगवान एवं भक्त सेवा करना समाज का कर्तव्य है",
   shloka: ["नमः कुञ्ज बिहारिण्यै, नमः कुञ्ज बिहारिणे।", "स्वामी श्री हरिदासाय, गुरूणां गुरुवे नमः।।"],
   address: "Vrindavan, Mathura, Uttar Pradesh",
 } as const;
