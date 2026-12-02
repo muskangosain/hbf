@@ -233,17 +233,17 @@ function OtherSewa() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`WhatsApp ${CONTACT.whatsapp}`}
-              className="inline-flex items-center justify-center gap-3 rounded-full bg-marigold-400 px-7 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-marigold-400 px-5 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300 sm:px-7"
             >
-              <WhatsappIcon className="size-6" />
+              <WhatsappIcon className="size-6 shrink-0" />
               WhatsApp
             </a>
             <a
               href={CALL_URL}
               aria-label={`Call ${CONTACT.phones[0]}`}
-              className="inline-flex items-center justify-center gap-3 rounded-full bg-cream-50 px-7 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-cream-50 px-5 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200 sm:px-7"
             >
-              <PhoneIcon className="size-6" />
+              <PhoneIcon className="size-6 shrink-0" />
               Call
             </a>
           </div>
