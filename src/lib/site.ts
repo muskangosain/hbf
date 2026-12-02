@@ -61,7 +61,12 @@ export const CALL_URL = `tel:${CONTACT.phones[0].replace(/\s/g, "")}`;
 /** WhatsApp community invite link for the newsletter. Empty until provided. */
 export const WHATSAPP_COMMUNITY_URL: string = "";
 
-export type ImageAsset = { src: string; alt: string };
+export type ImageAsset = {
+  src: string;
+  alt: string;
+  /** CSS object-position for the crop focus when the image is cropped to fit, e.g. "50% 40%". */
+  position?: string;
+};
 
 /** Hero banner image. `null` renders the placeholder frame. Source: public/hero-original.jpeg. */
 export const HERO_IMAGE: ImageAsset | null = {

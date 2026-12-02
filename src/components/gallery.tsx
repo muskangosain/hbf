@@ -68,10 +68,16 @@ function TabButton({
   );
 }
 
+/**
+ * Two columns on small screens, four on large. The first image leads as a
+ * wide tile spanning two columns, so seven images fill the grid exactly.
+ */
+const GRID = "grid grid-cols-2 gap-4 lg:grid-cols-4";
+
 function ImagesGrid() {
   if (GALLERY_IMAGES.length === 0) {
     return (
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <div className={GRID}>
         {PLACEHOLDER_TINTS.map((tint, i) => (
           <div
             key={tint}
@@ -88,18 +94,27 @@ function ImagesGrid() {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {GALLERY_IMAGES.map((img) => (
-        <figure key={img.src} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-cream-200">
-          <Image
-            src={img.src}
-            alt={img.alt}
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover transition duration-500 hover:scale-105"
-          />
-        </figure>
-      ))}
+    <div className={GRID}>
+      {GALLERY_IMAGES.map((img, i) => {
+        const lead = i === 0;
+        return (
+          <figure
+            key={img.src}
+            className={`relative overflow-hidden rounded-xl bg-cream-200 ${
+              lead ? "col-span-2 aspect-[4/3] lg:aspect-auto" : "aspect-[4/3]"
+            }`}
+          >
+            <Image
+              src={img.src}
+              alt={img.alt}
+              fill
+              sizes={lead ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
+              style={{ objectPosition: img.position }}
+              className="object-cover transition duration-500 hover:scale-105"
+            />
+          </figure>
+        );
+      })}
     </div>
   );
 }
