@@ -7,13 +7,14 @@ import {
   FOUNDED_YEAR,
   FOUNDER,
   FOUNDING,
+  JOIN,
   REGISTERED_NAME,
   SALUTATION,
   SERVED,
   YEARS_OF_SEWA,
   type Chapter,
 } from "@/content/history";
-import { NAV_ITEMS } from "@/lib/nav";
+import { DONATE, NAV_ITEMS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/history")!;
@@ -33,6 +34,7 @@ export default function HistoryPage() {
       />
       <Founding />
       <YearsOfSewa />
+      <Invitation />
     </>
   );
 }
@@ -93,6 +95,50 @@ function YearsOfSewa() {
         <span aria-hidden>→</span>
       </Link>
     </ChapterSection>
+  );
+}
+
+function Invitation() {
+  return (
+    <section id={JOIN.id} className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden rounded-card bg-forest-800 px-6 py-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:py-16">
+        <span
+          aria-hidden
+          className="devanagari absolute -right-4 -bottom-14 hidden text-[12rem] leading-none text-forest-700/40 select-none lg:block"
+        >
+          परिवार
+        </span>
+        <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <p className="devanagari text-2xl text-marigold-300">{JOIN.hindi}</p>
+            <h2 className="mt-2 text-3xl text-cream-50 sm:text-4xl">{JOIN.title}</h2>
+            <p
+              lang="hi"
+              className="mt-6 text-xl leading-relaxed text-cream-50 sm:text-2xl sm:leading-relaxed"
+            >
+              {JOIN.text}
+            </p>
+            <p lang="en" className="mt-5 max-w-xl text-lg text-cream-200">
+              {JOIN.english}
+            </p>
+          </div>
+          <div className="grid max-w-sm grid-cols-2 gap-3 lg:ml-auto lg:w-full">
+            <Link
+              href="/sewa"
+              className="inline-flex items-center justify-center rounded-full bg-marigold-400 px-7 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
+            >
+              Offer Sewa
+            </Link>
+            <Link
+              href={DONATE.href}
+              className="inline-flex items-center justify-center rounded-full bg-cream-50 px-7 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200"
+            >
+              {DONATE.label} · {DONATE.hindi}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
