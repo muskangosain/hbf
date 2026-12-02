@@ -120,4 +120,15 @@ export type VideoAsset = {
 };
 
 /** Gallery videos hosted with the site. Empty renders placeholder tiles. */
-export const GALLERY_VIDEOS: readonly VideoAsset[] = [];
+export const GALLERY_VIDEOS: readonly VideoAsset[] = [
+  {
+    src: "/videos/sewa-hall.mp4",
+    poster: "/videos/sewa-hall.jpg",
+    title: "Sewa in the trust's hall, Vrindavan",
+  },
+  {
+    src: "/videos/gau-sewa.mp4",
+    poster: "/videos/gau-sewa.jpg",
+    title: "Gau sewa: feeding a cow in Vrindavan",
+  },
+];
