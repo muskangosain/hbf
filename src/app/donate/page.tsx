@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DonateUpi } from "@/components/donate-upi";
 import { PageHeader } from "@/components/page-header";
 import { CAUSES } from "@/content/donate";
 import { NAV_ITEMS } from "@/lib/nav";
@@ -21,7 +22,40 @@ export default function DonatePage() {
         intro="Every donation becomes sewa in Vrindavan: bhog and shringar for Thakur Ji, food and clothing for those in need, and care for pilgrims. Give by UPI, bank transfer or in person."
       />
       <Causes />
+      <WaysToGive />
     </>
+  );
+}
+
+function WaysToGive() {
+  return (
+    <section id="give" className="scroll-mt-24 border-t border-cream-300 bg-cream-50/60">
+      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">दान कैसे करें</p>
+        <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">Ways to give</h2>
+        <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+        <p className="mt-6 max-w-2xl text-lg text-ink-500">
+          UPI is the quickest. Bank transfer works from anywhere, including
+          abroad. Cheques and in-person donations are received at Vrindavan.
+        </p>
+
+        <div className="mt-12">
+          <SubHeading hindi="यूपीआई" title="Give by UPI" />
+          <div className="mt-6">
+            <DonateUpi />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SubHeading({ hindi, title }: { hindi: string; title: string }) {
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <h3 className="text-2xl">{title}</h3>
+      <p className="devanagari text-lg text-earth-500">{hindi}</p>
+    </div>
   );
 }
 
