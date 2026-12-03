@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { ChapterSection, Fact } from "@/components/chapter-section";
 import { PageHeader } from "@/components/page-header";
-import { BIHARI_JI, BIHARI_JI_CHAPTERS } from "@/content/about";
+import { YearsSince } from "@/components/year";
+import { APPEARANCE, APPEARANCE_YEAR, BIHARI_JI, BIHARI_JI_CHAPTERS } from "@/content/about";
 import { NAV_ITEMS } from "@/lib/nav";
 
 const item = NAV_ITEMS.find((i) => i.href === "/about")!;
@@ -20,7 +22,47 @@ export default function AboutPage() {
         intro="The trust takes its name from Shri Haridas Bihari: Swami Shri Haridas Ji Maharaj, and his beloved Shri Banke Bihari Ji Maharaj, who appeared through his worship in Nidhivan. Here, in the founder's words, is who they are."
       />
       <BihariJiIntro />
+      <Appearance />
     </>
+  );
+}
+
+function Appearance() {
+  return (
+    <ChapterSection chapter={APPEARANCE} tone="cream" yearsFrom={APPEARANCE_YEAR}>
+      <dl className="mt-12 grid gap-4 sm:grid-cols-2">
+        <Fact hindi="प्रागट्य वर्ष" label="Appeared in">
+          <span className="font-display text-3xl font-semibold text-forest-800">
+            {APPEARANCE_YEAR}
+          </span>
+          <span className="mt-1 block text-[0.95rem] text-ink-500">
+            <YearsSince from={APPEARANCE_YEAR} /> years ago
+          </span>
+        </Fact>
+        <Fact hindi="तिथि" label="Tithi">
+          <span lang="hi" className="text-xl font-medium text-forest-800">
+            बिहार पंचमी
+          </span>
+          <span className="mt-1 block text-[0.95rem] text-ink-500">
+            Margashirsha Shukla Panchami
+          </span>
+        </Fact>
+        <Fact hindi="स्थान" label="Place">
+          <span lang="hi" className="text-xl font-medium text-forest-800">
+            निधिवन
+          </span>
+          <span className="mt-1 block text-[0.95rem] text-ink-500">Nidhivan, Vrindavan</span>
+        </Fact>
+        <Fact hindi="उपासना" label="Through the worship of">
+          <span lang="hi" className="text-xl font-medium text-forest-800">
+            श्रीस्वामीहरिदासजी महाराज
+          </span>
+          <span className="mt-1 block text-[0.95rem] text-ink-500">
+            Sangeet Samrat Swami Shri Haridas Ji Maharaj
+          </span>
+        </Fact>
+      </dl>
+    </ChapterSection>
   );
 }
 
