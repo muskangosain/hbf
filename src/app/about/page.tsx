@@ -8,6 +8,8 @@ import {
   APPEARANCE_YEAR,
   BIHARI_JI,
   BIHARI_JI_CHAPTERS,
+  EVERY_FORM,
+  FORMS,
   PRAGATYOTSAV,
   UTSAV_DAY,
 } from "@/content/about";
@@ -32,7 +34,33 @@ export default function AboutPage() {
       <BihariJiIntro />
       <Appearance />
       <Pragatyotsav />
+      <EveryForm />
     </>
+  );
+}
+
+function EveryForm() {
+  return (
+    <ChapterSection chapter={EVERY_FORM} tone="cream">
+      <ul className="mt-12 flex flex-wrap gap-3">
+        {FORMS.map((form) => (
+          <li
+            key={form.title}
+            className="inline-flex items-baseline gap-2.5 rounded-full border border-cream-300 bg-cream-50 px-5 py-2.5 shadow-soft"
+          >
+            <span className="devanagari text-xl text-saffron-600">{form.hindi}</span>
+            <span className="font-medium text-forest-800">{form.title}</span>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/stories"
+        className="mt-8 inline-flex items-center gap-2 font-semibold text-forest-800 underline decoration-marigold-400 decoration-2 underline-offset-4 transition hover:text-forest-600"
+      >
+        Read his leelas, each with its source
+        <span aria-hidden>→</span>
+      </Link>
+    </ChapterSection>
   );
 }
 
