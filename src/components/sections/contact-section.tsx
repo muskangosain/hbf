@@ -60,9 +60,6 @@ export function ContactSection() {
           <div className="mt-5">
             <SocialLinks variant="tile" />
           </div>
-          <p className="mt-5 text-sm text-ink-300">
-            Links appear here as soon as each account is set up.
-          </p>
         </div>
       </div>
     </section>
