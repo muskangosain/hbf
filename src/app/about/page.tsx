@@ -1,16 +1,74 @@
 import type { Metadata } from "next";
-import { ComingSoon, PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/page-header";
+import { BIHARI_JI, BIHARI_JI_CHAPTERS } from "@/content/about";
 import { NAV_ITEMS } from "@/lib/nav";
 
 const item = NAV_ITEMS.find((i) => i.href === "/about")!;
 
-export const metadata: Metadata = { title: item.title, description: item.blurb };
+export const metadata: Metadata = {
+  title: item.title,
+  description:
+    "Who Shri Banke Bihari Ji Maharaj is, in the founder's words: his appearance in Nidhivan in 1543 through Swami Haridas Ji, how his appearance day is celebrated, and the forms in which devotees find him.",
+};
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader hindi={item.hindi} title={item.title} intro={item.blurb} />
-      <ComingSoon what={item.title} />
+      <PageHeader
+        hindi={item.hindi}
+        title={item.title}
+        intro="The trust takes its name from Shri Haridas Bihari: Swami Shri Haridas Ji Maharaj, and his beloved Shri Banke Bihari Ji Maharaj, who appeared through his worship in Nidhivan. Here, in the founder's words, is who they are."
+      />
+      <BihariJiIntro />
     </>
+  );
+}
+
+function BihariJiIntro() {
+  return (
+    <section
+      id="bihari-ji"
+      className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+    >
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div>
+          <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{BIHARI_JI.hindi}</p>
+          <h2 className="mt-2 text-3xl sm:text-4xl">{BIHARI_JI.name}</h2>
+          <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          <p className="mt-6 max-w-md text-lg text-ink-500">{BIHARI_JI.intro}</p>
+        </div>
+
+        <nav aria-label="Chapters on Bihari Ji" className="lg:self-center">
+          <p className="text-sm font-semibold tracking-wide text-ink-300 uppercase">
+            On this page
+          </p>
+          <ol className="mt-3 divide-y divide-cream-300 rounded-card border border-border bg-cream-50 shadow-soft">
+            {BIHARI_JI_CHAPTERS.map((chapter, i) => (
+              <li key={chapter.id}>
+                <a
+                  href={`#${chapter.id}`}
+                  className="flex items-center gap-4 px-5 py-4 transition hover:bg-cream-100 sm:gap-6 sm:px-6"
+                >
+                  <span className="font-display text-sm font-semibold tracking-[0.2em] text-marigold-600">
+                    0{i + 1}
+                  </span>
+                  <span className="flex-1">
+                    <span className="devanagari block text-lg text-saffron-600">
+                      {chapter.hindi}
+                    </span>
+                    <span className="block font-display text-xl font-semibold text-forest-800">
+                      {chapter.title}
+                    </span>
+                  </span>
+                  <span aria-hidden className="text-forest-800">
+                    ↓
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </section>
   );
 }
