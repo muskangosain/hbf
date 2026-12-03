@@ -139,8 +139,8 @@ function BankCard() {
         {BANK_ROWS.map(({ key, label }) => {
           const value = BANK?.[key];
           return (
-            <div key={key} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-6 py-4">
-              <dt className="w-32 shrink-0 text-sm font-semibold tracking-wide text-ink-300 uppercase">
+            <div key={key} className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-center sm:gap-x-4">
+              <dt className="shrink-0 text-sm font-semibold tracking-wide text-ink-300 uppercase sm:w-32">
                 {label}
               </dt>
               <dd className="flex flex-1 items-center justify-between gap-3">
