@@ -54,31 +54,34 @@ function Library() {
 function BookCard({ book }: { book: Book }) {
   const file = bookFile(book);
   return (
-    <article className="grid h-full grid-cols-[7rem_1fr] gap-5 rounded-card border border-border bg-cream-50 p-5 shadow-soft sm:grid-cols-[10rem_1fr] sm:gap-6 sm:p-6">
+    <article className="grid h-full grid-cols-[6.5rem_1fr] grid-rows-[auto_1fr] gap-x-4 gap-y-4 rounded-card border border-border bg-cream-50 p-5 shadow-soft sm:grid-cols-[10rem_1fr] sm:gap-x-6 sm:p-6">
       <a
         href={file}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Read ${book.title}`}
-        className="relative block aspect-[3/4] overflow-hidden rounded-lg border border-cream-300 bg-cream-200 shadow-soft transition hover:shadow-lift"
+        className="relative block aspect-[3/4] self-start overflow-hidden rounded-lg border border-cream-300 bg-cream-200 shadow-soft transition hover:shadow-lift sm:row-span-2"
       >
         <Image
           src={book.cover.src}
           alt={book.cover.alt}
           fill
-          sizes="(min-width: 640px) 160px, 112px"
+          sizes="(min-width: 640px) 160px, 104px"
           className="object-cover object-top"
         />
       </a>
 
-      <div className="flex min-w-0 flex-col">
+      <div className="min-w-0 self-center sm:self-start">
         <p lang="hi" className="devanagari text-2xl leading-tight text-saffron-600">
           {book.hindi}
         </p>
         <h3 className="mt-1 text-xl">{book.title}</h3>
         {book.subtitle && <p className="mt-1 text-sm text-earth-500">{book.subtitle}</p>}
         <p className="mt-2 text-sm font-medium text-ink-700">{book.credit}</p>
-        <p className="mt-3 text-[0.95rem] text-ink-500">{book.about}</p>
+      </div>
+
+      <div className="col-span-2 flex min-w-0 flex-col sm:col-span-1 sm:col-start-2">
+        <p className="text-[0.95rem] text-ink-500">{book.about}</p>
         <p className="mt-3 text-xs font-semibold tracking-wide text-ink-300 uppercase">
           {book.pages} {book.spreads ? "sheets, two pages each" : "pages"} · {formatMb(book.sizeMb)} · PDF
         </p>
