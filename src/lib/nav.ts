@@ -38,7 +38,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Stories",
     hindi: "कथाएँ",
     title: "Stories",
-    blurb: "Leelas and accounts from Vrindavan, each with its source.",
+    blurb: "The trust's books on Shri Haridas Bihari, free to read or download.",
   },
   {
     href: "/sewa",
