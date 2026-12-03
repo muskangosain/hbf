@@ -1,15 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { QrIcon } from "@/components/icons";
 import { SUGGESTED_AMOUNTS, UPI, upiPayUrl } from "@/content/donate";
 import { formatInr } from "@/content/sewa";
 
+const subscribe = () => () => {};
+/**
+ * Whether this device can hand a upi:// link to a UPI app. Phones and tablets
+ * can; computers have no handler for the scheme, so the browser refuses the link.
+ */
+const hasUpiApps = () =>
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+/** Prerender with the button, since most donors open this page on a phone. */
+const hasUpiAppsOnServer = () => true;
+
 /** UPI panel: QR, amount chips, the UPI ID, and a deep link into UPI apps. */
 export function DonateUpi() {
   const [amount, setAmount] = useState<number | null>(null);
+  const mobile = useSyncExternalStore(subscribe, hasUpiApps, hasUpiAppsOnServer);
   const payUrl = UPI ? upiPayUrl(UPI, amount ?? undefined) : null;
 
   return (
@@ -48,21 +60,32 @@ export function DonateUpi() {
           </dd>
         </dl>
 
-        <a
-          href={payUrl ?? undefined}
-          aria-disabled={!payUrl}
-          className={
-            payUrl
-              ? "mt-8 inline-flex items-center justify-center rounded-full bg-marigold-400 px-7 py-3.5 text-base font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
-              : "mt-8 inline-flex cursor-not-allowed items-center justify-center rounded-full border border-dashed border-earth-300 bg-cream-100 px-7 py-3.5 text-base font-semibold text-ink-300"
-          }
-        >
-          {amount ? `Pay ${formatInr(amount)} with a UPI app` : "Pay with a UPI app"}
-        </a>
-        <p className="mt-3 max-w-md text-sm text-ink-300">
-          On a phone this opens GPay, PhonePe, Paytm or any UPI app with the trust filled in.
-          On a computer, scan the QR code instead.
-        </p>
+        {mobile ? (
+          <>
+            <a
+              href={payUrl ?? undefined}
+              aria-disabled={!payUrl}
+              className={
+                payUrl
+                  ? "mt-8 inline-flex items-center justify-center rounded-full bg-marigold-400 px-7 py-3.5 text-base font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
+                  : "mt-8 inline-flex cursor-not-allowed items-center justify-center rounded-full border border-dashed border-earth-300 bg-cream-100 px-7 py-3.5 text-base font-semibold text-ink-300"
+              }
+            >
+              {amount ? `Pay ${formatInr(amount)} with a UPI app` : "Pay with a UPI app"}
+            </a>
+            <p className="mt-3 max-w-md text-sm text-ink-300">
+              This opens GPay, PhonePe, Paytm or any UPI app with the UPI ID filled in.
+              {UPI && ` The payee appears as ${UPI.payeeName}.`}
+            </p>
+          </>
+        ) : (
+          <p className="mt-8 max-w-md rounded-xl border border-dashed border-earth-300 bg-cream-100 px-5 py-4 text-sm text-ink-500">
+            UPI apps open only on a phone. Scan the QR code with your phone&apos;s UPI app
+            {amount ? ` and pay ${formatInr(amount)}` : ""}, or open this page on your phone to pay
+            with one tap.
+            {UPI && ` The payee appears as ${UPI.payeeName}.`}
+          </p>
+        )}
       </div>
     </div>
   );
