@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CopyButton } from "@/components/copy-button";
 import { DonateUpi } from "@/components/donate-upi";
 import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
@@ -109,7 +108,7 @@ function WaysToGive() {
             <SubHeading hindi="बैंक ट्रांसफ़र" title="Bank transfer" />
             <p className="mt-2 max-w-xl text-ink-500">
               NEFT, IMPS or RTGS from any bank, including from outside India.
-              Copy each detail with one tap.
+              Click a detail to select it, then copy.
             </p>
             <BankCard />
           </div>
@@ -143,12 +142,9 @@ function BankCard() {
               <dt className="shrink-0 text-sm font-semibold tracking-wide text-ink-300 uppercase sm:w-32">
                 {label}
               </dt>
-              <dd className="flex flex-1 items-center justify-between gap-3">
+              <dd className="flex-1">
                 {value ? (
-                  <>
-                    <span className="font-medium text-forest-800">{value}</span>
-                    <CopyButton text={value} label={label} />
-                  </>
+                  <span className="font-medium text-forest-800 select-all">{value}</span>
                 ) : (
                   <span className="text-ink-300">To be added</span>
                 )}
