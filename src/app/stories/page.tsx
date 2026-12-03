@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
 import { BOOKS, bookFile, type Book } from "@/content/stories";
 import { NAV_ITEMS } from "@/lib/nav";
+import { CALL_URL, CONTACT, whatsappChatUrl } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/stories")!;
 
@@ -21,7 +23,56 @@ export default function StoriesPage() {
         intro="The trust's books, free to read: the founder's own telling of the story of Shri Haridas Bihari, the vani of Swami Haridas Ji, and verses to sing. Open any book in your browser, or download it to read later."
       />
       <Library />
+      <PrintedCopies />
     </>
+  );
+}
+
+function PrintedCopies() {
+  return (
+    <section className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden rounded-card bg-forest-800 px-6 py-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:py-16">
+        <span
+          aria-hidden
+          className="devanagari absolute -right-4 -bottom-14 hidden text-[12rem] leading-none text-forest-700/40 select-none lg:block"
+        >
+          ग्रन्थ
+        </span>
+        <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <p className="devanagari text-2xl text-marigold-300">छपी हुई पुस्तकें</p>
+            <h2 className="mt-2 text-3xl text-cream-50 sm:text-4xl">Want a printed copy?</h2>
+            <p className="mt-5 max-w-xl text-lg text-cream-200">
+              The trust&apos;s books are also available in print at Shri Swami Haridas
+              Mandir, Vrindavan. Message or call to ask for a copy, or to have one
+              sent to you.
+            </p>
+          </div>
+          <div className="grid max-w-sm grid-cols-2 gap-3 lg:ml-auto lg:w-full">
+            <a
+              href={whatsappChatUrl(
+                "Radhe Radhe 🙏 I would like a printed copy of one of the trust's books. Please guide me.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${CONTACT.whatsapp}`}
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-marigold-400 px-5 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300 sm:px-7"
+            >
+              <WhatsappIcon className="size-6 shrink-0" />
+              WhatsApp
+            </a>
+            <a
+              href={CALL_URL}
+              aria-label={`Call ${CONTACT.phones[0]}`}
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-cream-50 px-5 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200 sm:px-7"
+            >
+              <PhoneIcon className="size-6 shrink-0" />
+              Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
