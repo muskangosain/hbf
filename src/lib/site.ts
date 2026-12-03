@@ -25,12 +25,12 @@ export type Social = {
 };
 
 export const SOCIALS: readonly Social[] = [
-  { key: "instagram", label: "Instagram", href: "" },
-  { key: "x", label: "X", href: "" },
-  { key: "facebook", label: "Facebook", href: "" },
+  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/shriharidasbihari" },
+  { key: "x", label: "X", href: "https://x.com/haridasbihari" },
+  { key: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1LsKJhQL6T/" },
   { key: "whatsapp", label: "WhatsApp", href: "https://wa.me/918899445522" },
   { key: "gmail", label: "Gmail", href: "mailto:haridasbiharitrust@gmail.com" },
-  { key: "youtube", label: "YouTube", href: "" },
+  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@shriharidasbiharitrust" },
 ] as const;
 
 export type Contact = {
