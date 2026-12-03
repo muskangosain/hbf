@@ -27,9 +27,9 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="devanagari mt-6 text-lg leading-relaxed text-cream-300">
-            {SITE.shloka[0]}
+            {SITE.slogan[0]}
             <br />
-            {SITE.shloka[1]}
+            {SITE.slogan[1]}
           </p>
           <p className="mt-4 max-w-sm text-sm text-cream-300/80">{SITE.tagline}.</p>
         </div>
