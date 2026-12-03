@@ -7,8 +7,8 @@ import { SocialLinks } from "./social-links";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-forest-900 text-cream-200">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
+    <footer className="mt-auto border-t-2 border-marigold-400/70 bg-forest-900 text-cream-200">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:gap-12 lg:px-8">
         <div>
           <div className="flex items-center gap-3">
             <Image
@@ -37,7 +37,7 @@ export function SiteFooter() {
           <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-marigold-300">
             Explore
           </h3>
-          <ul className="mt-5 space-y-2.5 text-[0.95rem]">
+          <ul className="mt-5 grid grid-flow-col grid-rows-4 gap-x-6 gap-y-2.5 text-[0.95rem]">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="transition hover:text-marigold-200">
@@ -93,6 +93,9 @@ export function SiteFooter() {
           <div className="mt-5">
             <SocialLinks tone="dark" />
           </div>
+          <p className="mt-4 max-w-[13rem] text-sm text-cream-300/70">
+            Sewa, utsav and darshan updates from Vrindavan.
+          </p>
         </div>
       </div>
 
