@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NAV_ITEMS } from "@/lib/nav";
 import { CONTACT, SITE, WHATSAPP_CHAT_URL } from "@/lib/site";
+import { MailIcon, PhoneIcon, PinIcon, WhatsappIcon } from "./icons";
 import { CopyrightBar } from "./copyright-bar";
 import { SocialLinks } from "./social-links";
 
@@ -52,37 +53,38 @@ export function SiteFooter() {
           <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-marigold-300">
             Contact
           </h3>
-          <ul className="mt-5 space-y-2.5 text-[0.95rem] text-cream-300">
-            <li>{SITE.address}</li>
-            <li className={CONTACT.phones.length ? "" : "text-cream-300/60"}>
-              Phone:{" "}
-              {CONTACT.phones.length
-                ? CONTACT.phones.map((phone, i) => (
-                    <span key={phone}>
-                      {i > 0 && " · "}
-                      <FooterLink href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</FooterLink>
-                    </span>
-                  ))
-                : "to be added"}
-            </li>
-            <li className={CONTACT.email ? "" : "text-cream-300/60"}>
-              Email:{" "}
+          <ul className="mt-5 space-y-3 text-[0.95rem] text-cream-300">
+            <ContactRow label="Address" icon={<PinIcon className="size-4" />}>
+              {SITE.address}
+            </ContactRow>
+            <ContactRow label="Phone" icon={<PhoneIcon className="size-4" />}>
+              {CONTACT.phones.length ? (
+                CONTACT.phones.map((phone, i) => (
+                  <span key={phone}>
+                    {i > 0 && " · "}
+                    <FooterLink href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</FooterLink>
+                  </span>
+                ))
+              ) : (
+                <Pending />
+              )}
+            </ContactRow>
+            <ContactRow label="Email" icon={<MailIcon className="size-4" />}>
               {CONTACT.email ? (
                 <FooterLink href={`mailto:${CONTACT.email}`}>{CONTACT.email}</FooterLink>
               ) : (
-                "to be added"
+                <Pending />
               )}
-            </li>
-            <li className={CONTACT.whatsapp ? "" : "text-cream-300/60"}>
-              WhatsApp:{" "}
+            </ContactRow>
+            <ContactRow label="WhatsApp" icon={<WhatsappIcon className="size-4" />}>
               {CONTACT.whatsapp ? (
                 <FooterLink href={WHATSAPP_CHAT_URL} external>
                   {CONTACT.whatsapp}
                 </FooterLink>
               ) : (
-                "to be added"
+                <Pending />
               )}
-            </li>
+            </ContactRow>
           </ul>
         </div>
 
@@ -104,6 +106,33 @@ export function SiteFooter() {
   );
 }
 
+/** A contact line with a small marigold icon; the label is read out but not shown. */
+function ContactRow({
+  label,
+  icon,
+  children,
+}: {
+  label: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="flex items-start gap-3">
+      <span aria-hidden className="mt-1 shrink-0 text-marigold-300">
+        {icon}
+      </span>
+      <span>
+        <span className="sr-only">{label}: </span>
+        {children}
+      </span>
+    </li>
+  );
+}
+
+function Pending() {
+  return <span className="text-cream-300/60">to be added</span>;
+}
+
 function FooterLink({
   href,
   external,
@@ -117,7 +146,7 @@ function FooterLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="text-cream-100 underline decoration-cream-300/40 underline-offset-4 transition hover:text-marigold-200 hover:decoration-marigold-200"
+      className="text-cream-100 decoration-marigold-300/60 underline-offset-4 transition hover:text-marigold-200 hover:underline"
     >
       {children}
     </a>
