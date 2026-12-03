@@ -34,8 +34,14 @@ export const UPI: UpiDetails | null = {
   },
 };
 
-/** Bank account for NEFT, IMPS and RTGS. `null` until the trust shares it. */
-export const BANK: BankDetails | null = null;
+/** Bank account for NEFT, IMPS and RTGS, as shared by the founder (December 2026). */
+export const BANK: BankDetails | null = {
+  accountName: "Prahlad Ballabh Goswami",
+  bank: "Bank of Baroda",
+  accountNumber: "12000100014014",
+  ifsc: "BARB0VRINDA",
+  branch: "Vrindavan",
+};
 
 /** Line about tax exemption (80G). `null` until the trust confirms its status. */
 export const TAX_NOTE: string | null = null;
