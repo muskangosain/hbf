@@ -96,27 +96,6 @@ export const VideoIcon = (p: IconProps) => (
   </Icon>
 );
 
-export const InstagramIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <rect x="3" y="3" width="18" height="18" rx="5" />
-    <circle cx="12" cy="12" r="4" />
-    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-  </Icon>
-);
-
-export const XIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M4 4l16 16" />
-    <path d="M20 4 4 20" />
-  </Icon>
-);
-
-export const FacebookIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8Z" />
-  </Icon>
-);
-
 export const WhatsappIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.7 19.4L3 21Z" />
@@ -134,12 +113,5 @@ export const MailIcon = (p: IconProps) => (
   <Icon {...p}>
     <rect x="3" y="5" width="18" height="14" rx="2" />
     <path d="m3 7 9 6 9-6" />
-  </Icon>
-);
-
-export const YoutubeIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <rect x="2.5" y="6" width="19" height="12" rx="4" />
-    <path d="m10 9.5 5 2.5-5 2.5v-5Z" />
   </Icon>
 );
