@@ -4,6 +4,7 @@
  * rendering for readers who do not read Hindi. `{years}` in either text is
  * replaced with the years since FOUNDED_YEAR when rendered.
  */
+import type { Chapter } from "./chapter";
 
 export const FOUNDED_YEAR = 2000;
 
@@ -22,17 +23,6 @@ export const REGISTERED_NAME = {
   hindi: "श्रीहरिदासबिहारी फाउंडेशन भारत ट्रस्ट®",
   name: "Shri Haridas Bihari Foundation Bharat Trust®",
 } as const;
-
-export type Chapter = {
-  id: string;
-  /** Short Devanagari heading. */
-  hindi: string;
-  title: string;
-  /** The founder's own words. */
-  text: string;
-  /** English rendering of `text`. */
-  english: string;
-};
 
 export const FOUNDING: Chapter = {
   id: "founding",

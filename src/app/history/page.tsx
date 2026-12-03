@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { ChapterSection, Fact } from "@/components/chapter-section";
 import { PageHeader } from "@/components/page-header";
 import { YearsSince } from "@/components/year";
 import {
@@ -12,7 +12,6 @@ import {
   SALUTATION,
   SERVED,
   YEARS_OF_SEWA,
-  type Chapter,
 } from "@/content/history";
 import { DONATE, NAV_ITEMS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
@@ -41,7 +40,7 @@ export default function HistoryPage() {
 
 function Founding() {
   return (
-    <ChapterSection chapter={FOUNDING} tone="cream" opening={SALUTATION}>
+    <ChapterSection chapter={FOUNDING} tone="cream" opening={SALUTATION} yearsFrom={FOUNDED_YEAR}>
       <dl className="mt-12 grid gap-4 sm:grid-cols-3">
         <Fact hindi="स्थापना वर्ष" label="Founded">
           <span className="font-display text-3xl font-semibold text-forest-800">
@@ -68,7 +67,7 @@ function Founding() {
 
 function YearsOfSewa() {
   return (
-    <ChapterSection chapter={YEARS_OF_SEWA} tone="paper">
+    <ChapterSection chapter={YEARS_OF_SEWA} tone="paper" yearsFrom={FOUNDED_YEAR}>
       <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-card border border-border bg-cream-50 p-6 shadow-soft sm:p-8">
         <p className="font-display text-6xl leading-none font-semibold text-forest-800 sm:text-7xl">
           <YearsSince from={FOUNDED_YEAR} />
@@ -135,74 +134,6 @@ function Invitation() {
             >
               {DONATE.label} · {DONATE.hindi}
             </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Fact({ hindi, label, children }: { hindi: string; label: string; children: ReactNode }) {
-  return (
-    <div className="rounded-card border border-border bg-cream-50 p-6 shadow-soft">
-      <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="devanagari text-lg text-saffron-600">{hindi}</span>
-        <span className="text-sm font-medium tracking-wide text-earth-500">{label}</span>
-      </dt>
-      <dd className="mt-3">{children}</dd>
-    </div>
-  );
-}
-
-/** Replaces `{years}` in the founder's text with the years since founding. */
-function withYears(text: string) {
-  return text
-    .split("{years}")
-    .flatMap((part, i) => (i === 0 ? [part] : [<YearsSince key={i} from={FOUNDED_YEAR} />, part]));
-}
-
-/** A chapter of the founder's text with its English rendering alongside. */
-function ChapterSection({
-  chapter,
-  tone,
-  opening,
-  children,
-}: {
-  chapter: Chapter;
-  tone: "cream" | "paper";
-  /** Salutation line shown above the founder's words. */
-  opening?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <section
-      id={chapter.id}
-      className={`scroll-mt-24 border-t border-cream-300 ${tone === "cream" ? "bg-cream-50/60" : ""}`}
-    >
-      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{chapter.hindi}</p>
-            <h2 className="mt-2 text-3xl sm:text-4xl">{chapter.title}</h2>
-            <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
-          </div>
-
-          <div>
-            {opening && (
-              <p lang="hi" className="devanagari mb-5 text-xl text-earth-500">
-                {opening}
-              </p>
-            )}
-            <p
-              lang="hi"
-              className="border-l-4 border-marigold-400 pl-5 text-xl leading-relaxed text-forest-900 sm:pl-6 sm:text-2xl sm:leading-relaxed"
-            >
-              {withYears(chapter.text)}
-            </p>
-            <p lang="en" className="mt-8 max-w-2xl text-lg text-ink-500">
-              {withYears(chapter.english)}
-            </p>
-            {children}
           </div>
         </div>
       </div>

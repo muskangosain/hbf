@@ -1,0 +1,84 @@
+import type { ReactNode } from "react";
+import { YearsSince } from "@/components/year";
+import type { Chapter } from "@/content/chapter";
+
+/** Replaces `{years}` in the founder's text with the years since `from`. */
+function withYears(text: string, from?: number) {
+  if (from === undefined) return text;
+  return text
+    .split("{years}")
+    .flatMap((part, i) => (i === 0 ? [part] : [<YearsSince key={i} from={from} />, part]));
+}
+
+function paragraphs(text: Chapter["text"]) {
+  return typeof text === "string" ? [text] : text;
+}
+
+/** A chapter of the founder's text with its English rendering alongside. */
+export function ChapterSection({
+  chapter,
+  tone,
+  opening,
+  yearsFrom,
+  children,
+}: {
+  chapter: Chapter;
+  tone: "cream" | "paper";
+  /** Salutation line shown above the founder's words. */
+  opening?: string;
+  /** Year that `{years}` in the text counts from. */
+  yearsFrom?: number;
+  children?: ReactNode;
+}) {
+  return (
+    <section
+      id={chapter.id}
+      className={`scroll-mt-24 border-t border-cream-300 ${tone === "cream" ? "bg-cream-50/60" : ""}`}
+    >
+      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{chapter.hindi}</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl">{chapter.title}</h2>
+            <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          </div>
+
+          <div>
+            {opening && (
+              <p lang="hi" className="devanagari mb-5 text-xl text-earth-500">
+                {opening}
+              </p>
+            )}
+            <div
+              lang="hi"
+              className="space-y-5 border-l-4 border-marigold-400 pl-5 text-xl leading-relaxed text-forest-900 sm:pl-6 sm:text-2xl sm:leading-relaxed"
+            >
+              {paragraphs(chapter.text).map((p, i) => (
+                <p key={i}>{withYears(p, yearsFrom)}</p>
+              ))}
+            </div>
+            <div lang="en" className="mt-8 max-w-2xl space-y-4 text-lg text-ink-500">
+              {paragraphs(chapter.english).map((p, i) => (
+                <p key={i}>{withYears(p, yearsFrom)}</p>
+              ))}
+            </div>
+            {children}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** A labelled fact card shown beneath a chapter. */
+export function Fact({ hindi, label, children }: { hindi: string; label: string; children: ReactNode }) {
+  return (
+    <div className="rounded-card border border-border bg-cream-50 p-6 shadow-soft">
+      <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="devanagari text-lg text-saffron-600">{hindi}</span>
+        <span className="text-sm font-medium tracking-wide text-earth-500">{label}</span>
+      </dt>
+      <dd className="mt-3">{children}</dd>
+    </div>
+  );
+}
