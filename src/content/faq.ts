@@ -157,8 +157,8 @@ export const FAQS: readonly Faq[] = [
     id: "donate",
     q: "How can I donate to the trust?",
     qHi: "ट्रस्ट को दान कैसे करें?",
-    a: "You can contribute by bank transfer or UPI. The Donate page will carry the account details and a UPI QR code; until it is live, message us on WhatsApp and we will share them. Online card payments will be added soon.",
-    aHi: "आप बैंक हस्तांतरण या UPI से योगदान कर सकते हैं। दान पृष्ठ पर खाते का विवरण और UPI QR कोड दिया जाएगा; तब तक हमें WhatsApp पर संदेश भेजें, हम विवरण साझा करेंगे। ऑनलाइन कार्ड भुगतान शीघ्र जोड़ा जाएगा।",
+    a: "You can donate by UPI or bank transfer. The Donate page has the UPI ID, a QR code to scan, and the bank account details, each with a copy button. Cheques and in-person donations are received at Vrindavan. After paying, send a screenshot on WhatsApp and the trust will confirm it and send a receipt.",
+    aHi: "आप UPI या बैंक हस्तांतरण से दान कर सकते हैं। दान पृष्ठ पर UPI ID, स्कैन करने के लिए QR कोड और बैंक खाते का विवरण दिया गया है। चेक या नकद दान वृन्दावन में स्वीकार किए जाते हैं। भुगतान के बाद WhatsApp पर स्क्रीनशॉट भेजें, ट्रस्ट पुष्टि करके रसीद भेजेगा।",
     keywords: [
       "donate", "donation", "upi", "bank", "account", "money", "paise", "paisa", "pay", "payment",
       "qr", "80g", "receipt", "tax", "deduction", "cheque", "check", "transfer", "neft", "gpay",
