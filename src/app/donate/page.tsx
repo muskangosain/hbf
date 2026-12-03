@@ -134,28 +134,31 @@ const BANK_ROWS: { key: keyof BankDetails; label: string }[] = [
 
 function BankCard() {
   return (
-    <dl className="mt-6 divide-y divide-cream-300 rounded-card border border-border bg-cream-50 shadow-soft">
-      {BANK_ROWS.map(({ key, label }) => {
-        const value = BANK?.[key];
-        return (
-          <div key={key} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-6 py-4">
-            <dt className="w-32 shrink-0 text-sm font-semibold tracking-wide text-ink-300 uppercase">
-              {label}
-            </dt>
-            <dd className="flex flex-1 items-center justify-between gap-3">
-              {value ? (
-                <>
-                  <span className="font-medium text-forest-800">{value}</span>
-                  <CopyButton text={value} label={label} />
-                </>
-              ) : (
-                <span className="text-ink-300">To be added</span>
-              )}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
+    <>
+      <dl className="mt-6 divide-y divide-cream-300 rounded-card border border-border bg-cream-50 shadow-soft">
+        {BANK_ROWS.map(({ key, label }) => {
+          const value = BANK?.[key];
+          return (
+            <div key={key} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-6 py-4">
+              <dt className="w-32 shrink-0 text-sm font-semibold tracking-wide text-ink-300 uppercase">
+                {label}
+              </dt>
+              <dd className="flex flex-1 items-center justify-between gap-3">
+                {value ? (
+                  <>
+                    <span className="font-medium text-forest-800">{value}</span>
+                    <CopyButton text={value} label={label} />
+                  </>
+                ) : (
+                  <span className="text-ink-300">To be added</span>
+                )}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      {BANK?.note && <p className="mt-3 text-sm text-ink-500">{BANK.note}</p>}
+    </>
   );
 }
 

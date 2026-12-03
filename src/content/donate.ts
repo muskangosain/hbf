@@ -22,6 +22,8 @@ export type BankDetails = {
   ifsc: string;
   branch: string;
   accountType?: string;
+  /** A hint for donors typing the details by hand, shown under the card. */
+  note?: string;
 };
 
 /** UPI handle and QR, as shared by the founder (December 2026). */
@@ -41,6 +43,7 @@ export const BANK: BankDetails | null = {
   accountNumber: "12000100014014",
   ifsc: "BARB0VRINDA",
   branch: "Vrindavan",
+  note: "In the IFSC, the fifth character is the digit zero, not the letter O.",
 };
 
 /** Line about tax exemption (80G). `null` until the trust confirms its status. */
