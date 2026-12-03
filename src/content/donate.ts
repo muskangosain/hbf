@@ -24,8 +24,15 @@ export type BankDetails = {
   accountType?: string;
 };
 
-/** UPI handle and QR. `null` until the trust shares them. */
-export const UPI: UpiDetails | null = null;
+/** UPI handle and QR, as shared by the founder (December 2026). */
+export const UPI: UpiDetails | null = {
+  id: "prahladballabh07@oksbi",
+  payeeName: "Prahlad Ballabh Goswami",
+  qr: {
+    src: "/donate/upi-qr.png",
+    alt: "UPI QR code for prahladballabh07@oksbi, Prahlad Ballabh Goswami. Scan with any UPI app to donate.",
+  },
+};
 
 /** Bank account for NEFT, IMPS and RTGS. `null` until the trust shares it. */
 export const BANK: BankDetails | null = null;
