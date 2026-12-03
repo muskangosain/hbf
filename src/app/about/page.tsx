@@ -35,7 +35,48 @@ export default function AboutPage() {
       <Appearance />
       <Pragatyotsav />
       <EveryForm />
+      <Darshan />
     </>
+  );
+}
+
+function Darshan() {
+  return (
+    <section className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden rounded-card bg-forest-800 px-6 py-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:py-16">
+        <span
+          aria-hidden
+          className="devanagari absolute -right-4 -bottom-14 hidden text-[12rem] leading-none text-forest-700/40 select-none lg:block"
+        >
+          दर्शन
+        </span>
+        <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <p className="devanagari text-2xl text-marigold-300">श्रीबिहारीजी के दर्शन कीजिए</p>
+            <h2 className="mt-2 text-3xl text-cream-50 sm:text-4xl">Come for darshan</h2>
+            <p className="mt-5 max-w-xl text-lg text-cream-200">
+              Shri Banke Bihari Ji gives darshan in Vrindavan every day. Find the
+              temple&apos;s timings and story, or offer a sewa in your name through
+              the trust.
+            </p>
+          </div>
+          <div className="grid max-w-sm grid-cols-2 gap-3 lg:ml-auto lg:w-full">
+            <Link
+              href="/temple"
+              className="inline-flex items-center justify-center rounded-full bg-marigold-400 px-5 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300 sm:px-7"
+            >
+              The Temple
+            </Link>
+            <Link
+              href="/sewa"
+              className="inline-flex items-center justify-center rounded-full bg-cream-50 px-5 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200 sm:px-7"
+            >
+              Offer Sewa
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
