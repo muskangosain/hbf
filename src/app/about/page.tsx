@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ChapterSection, Fact } from "@/components/chapter-section";
 import { PageHeader } from "@/components/page-header";
 import { YearsSince } from "@/components/year";
-import { APPEARANCE, APPEARANCE_YEAR, BIHARI_JI, BIHARI_JI_CHAPTERS } from "@/content/about";
+import {
+  APPEARANCE,
+  APPEARANCE_YEAR,
+  BIHARI_JI,
+  BIHARI_JI_CHAPTERS,
+  PRAGATYOTSAV,
+  UTSAV_DAY,
+} from "@/content/about";
 import { NAV_ITEMS } from "@/lib/nav";
 
 const item = NAV_ITEMS.find((i) => i.href === "/about")!;
@@ -23,7 +31,37 @@ export default function AboutPage() {
       />
       <BihariJiIntro />
       <Appearance />
+      <Pragatyotsav />
     </>
+  );
+}
+
+function Pragatyotsav() {
+  return (
+    <ChapterSection chapter={PRAGATYOTSAV} tone="paper">
+      <ol className="mt-12 grid gap-4 sm:grid-cols-3">
+        {UTSAV_DAY.map((part, i) => (
+          <li
+            key={part.title}
+            className="grid grid-rows-subgrid row-span-4 gap-y-0 rounded-card border border-border bg-cream-50 p-6 shadow-soft"
+          >
+            <span className="font-display text-sm font-semibold tracking-[0.2em] text-marigold-600">
+              0{i + 1}
+            </span>
+            <p className="devanagari mt-3 text-lg text-saffron-600">{part.hindi}</p>
+            <h3 className="mt-1 text-xl">{part.title}</h3>
+            <p className="mt-3 text-[0.95rem] text-ink-500">{part.text}</p>
+          </li>
+        ))}
+      </ol>
+      <Link
+        href="/festivals"
+        className="mt-8 inline-flex items-center gap-2 font-semibold text-forest-800 underline decoration-marigold-400 decoration-2 underline-offset-4 transition hover:text-forest-600"
+      >
+        See this year&apos;s festival dates
+        <span aria-hidden>→</span>
+      </Link>
+    </ChapterSection>
   );
 }
 
