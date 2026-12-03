@@ -65,7 +65,7 @@ export function SocialLinks({ variant = "row", tone = "light" }: Props) {
       : `${base} cursor-not-allowed border border-dashed border-earth-300 bg-cream-100 opacity-60`;
 
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="grid w-fit grid-cols-3 gap-2">
       {SOCIALS.map((s) => (
         <li key={s.key}>
           {s.href ? (
