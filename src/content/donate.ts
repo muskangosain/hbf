@@ -46,7 +46,11 @@ export const BANK: BankDetails | null = {
   note: "In the IFSC, the fifth character is the digit zero, not the letter O.",
 };
 
-/** Line about tax exemption (80G). `null` until the trust confirms its status. */
+/**
+ * Line about tax exemption (80G). The trust is still applying for 80G
+ * registration (December 2026), so this stays `null` and nothing on the
+ * site mentions tax benefits until the certificate comes through.
+ */
 export const TAX_NOTE: string | null = null;
 
 /** Quick-pick amounts, in rupees, in the auspicious "shubh" style. */
