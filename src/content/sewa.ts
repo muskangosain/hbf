@@ -19,6 +19,8 @@ export type Sewa = {
   extra?: string;
   /** Short qualifier shown as a tag on the card. */
   tag?: string;
+  /** One of the grand sewas, given a highlighted row in the list. */
+  featured?: boolean;
 };
 
 export type SewaGroup = {
@@ -147,6 +149,7 @@ export const THAKUR_JI_SEWA: SewaCategory = {
           hindi: "छप्पन भोग सेवा",
           about: "Fifty-six delicacies offered to Thakur Ji in a grand feast.",
           amount: 21000,
+          featured: true,
         },
       ],
     },
@@ -184,6 +187,7 @@ export const THAKUR_JI_SEWA: SewaCategory = {
           about: "The rare Mangala Aarti of Thakur Ji, held once a year.",
           amount: 11000,
           tag: "Janmashtami night only",
+          featured: true,
         },
       ],
     },
@@ -217,6 +221,7 @@ export const THAKUR_JI_SEWA: SewaCategory = {
           amount: 551000,
           exact: true,
           extra: "temple committee fee",
+          featured: true,
         },
       ],
     },
