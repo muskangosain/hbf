@@ -187,12 +187,6 @@
   }
 }
 
-@keyframes slow-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes petal-fall {
   0% {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
@@ -235,10 +229,6 @@
 
   .ken-burns {
     animation: ken-burns 28s ease-in-out infinite alternate;
-  }
-
-  .slow-spin {
-    animation: slow-spin 160s linear infinite;
   }
 }
 

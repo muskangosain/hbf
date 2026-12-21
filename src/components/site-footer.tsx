@@ -4,7 +4,7 @@ import { NAV_ITEMS } from "@/lib/nav";
 import { CONTACT, SITE, WHATSAPP_CHAT_URL } from "@/lib/site";
 import { MailIcon, PhoneIcon, PinIcon, WhatsappIcon } from "./icons";
 import { CopyrightBar } from "./copyright-bar";
-import { Jaali, Mandala, Toran } from "./ornaments";
+import { Jaali, Toran } from "./ornaments";
 import { SocialLinks } from "./social-links";
 
 export function SiteFooter() {
@@ -12,9 +12,6 @@ export function SiteFooter() {
     <footer className="relative isolate mt-auto overflow-hidden bg-forest-900 text-cream-200">
       <Toran />
       <Jaali className="-z-10 text-marigold-300/[0.05]" />
-      <div aria-hidden className="absolute -bottom-40 -left-40 -z-10 size-[30rem]">
-        <Mandala className="slow-spin size-full text-marigold-300/10" />
-      </div>
       <p
         aria-hidden
         className="devanagari pointer-events-none absolute right-4 bottom-10 -z-10 hidden text-[9rem] leading-none text-cream-50/[0.04] lg:block"

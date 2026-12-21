@@ -112,40 +112,6 @@ export function Jaali({ className = "" }: { className?: string }) {
   return <span aria-hidden className={`jaali pointer-events-none absolute inset-0 ${className}`} />;
 }
 
-/** A line-drawn mandala, for slow-turning watermarks behind bands. */
-export function Mandala({ className = "" }: { className?: string }) {
-  const petals = Array.from({ length: 16 }, (_, i) => i * 22.5);
-  const small = Array.from({ length: 24 }, (_, i) => i * 15);
-  return (
-    <svg
-      aria-hidden
-      viewBox="-100 -100 200 200"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="0.8"
-      className={className}
-    >
-      <circle r="98" />
-      <circle r="92" strokeDasharray="1 3" />
-      {small.map((a) => (
-        <path key={`s${a}`} transform={`rotate(${a})`} d="M0 -90 C5 -82 5 -76 0 -70 C-5 -76 -5 -82 0 -90Z" />
-      ))}
-      <circle r="68" />
-      {petals.map((a) => (
-        <path key={`p${a}`} transform={`rotate(${a})`} d="M0 -66 C12 -52 12 -36 0 -24 C-12 -36 -12 -52 0 -66Z" />
-      ))}
-      {petals.map((a) => (
-        <path key={`q${a}`} transform={`rotate(${a + 11.25})`} d="M0 -58 C6 -48 6 -40 0 -32 C-6 -40 -6 -48 0 -58Z" />
-      ))}
-      <circle r="22" />
-      {small.slice(0, 12).map((a, i) => (
-        <path key={`c${i}`} transform={`rotate(${a * 2})`} d="M0 -20 C4 -14 4 -10 0 -6 C-4 -10 -4 -14 0 -20Z" />
-      ))}
-      <circle r="4" />
-    </svg>
-  );
-}
-
 /** A peacock feather, the bird of Braj and of the trust's own logo. */
 export function PeacockFeather({ className = "" }: { className?: string }) {
   const barbs = Array.from({ length: 18 }, (_, i) => 70 + i * 7.5);

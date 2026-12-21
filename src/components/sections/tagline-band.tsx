@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Flourish, Jaali, Lotus, Mandala } from "@/components/ornaments";
+import { Flourish, Jaali, Lotus } from "@/components/ornaments";
 import { SITE, TAGLINE_BACKGROUND } from "@/lib/site";
 
 const PILLARS = [
@@ -8,7 +8,7 @@ const PILLARS = [
   { hindi: "समर्पण", title: "Samarpan", text: "A life given to Shri Haridas Bihari" },
 ] as const;
 
-/** Section 2: the trust's tagline over a lattice and a slowly turning mandala. */
+/** Section 2: the trust's tagline over a jaali lattice. */
 export function TaglineBand() {
   return (
     <section className="relative isolate overflow-hidden bg-marigold-50">
@@ -32,12 +32,6 @@ export function TaglineBand() {
           <Jaali className="-z-10 text-marigold-500/[0.12]" />
         </>
       )}
-      <div
-        aria-hidden
-        className="absolute top-1/2 left-1/2 -z-10 size-[44rem] -translate-x-1/2 -translate-y-1/2"
-      >
-        <Mandala className="slow-spin size-full text-saffron-400/20" />
-      </div>
 
       <div className="reveal mx-auto w-full max-w-5xl px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-28">
         <Lotus className="mx-auto h-8 w-16" />

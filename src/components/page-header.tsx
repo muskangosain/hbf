@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { Flourish, Jaali, Mandala, Toran } from "@/components/ornaments";
+import { Flourish, Jaali, Toran } from "@/components/ornaments";
 import type { ImageAsset } from "@/lib/site";
 
 type PageHeaderProps = {
   hindi: string;
   title: string;
   intro?: string;
-  /** Photo behind the banner. Without one, a jaali and a turning mandala fill it. */
+  /** Photo behind the banner. Without one, a jaali fills it. */
   image?: ImageAsset | null;
 };
 
@@ -30,18 +30,10 @@ export function PageHeader({ hindi, title, intro, image }: PageHeaderProps) {
           style={behind.position ? { objectPosition: behind.position } : undefined}
         />
       ) : (
-        <>
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_85%_40%,var(--color-forest-600)_0%,transparent_70%),radial-gradient(40%_60%_at_5%_100%,var(--color-marigold-800)_0%,transparent_70%)]"
-          />
-          <div
-            aria-hidden
-            className="absolute top-1/2 -right-32 hidden size-[34rem] -translate-y-1/2 md:block lg:right-0"
-          >
-            <Mandala className="slow-spin size-full text-marigold-300/20" />
-          </div>
-        </>
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_85%_40%,var(--color-forest-600)_0%,transparent_70%),radial-gradient(40%_60%_at_5%_100%,var(--color-marigold-800)_0%,transparent_70%)]"
+        />
       )}
 
       <div

@@ -153,7 +153,7 @@ export const MEDIA_IMAGES: readonly ImageAsset[] = [
   },
 ];
 
-/** Photo behind each inner page's banner. Pages left out get the jaali and mandala. */
+/** Photo behind each inner page's banner. Pages left out get the jaali. */
 export const PAGE_BANNERS: Partial<Record<string, ImageAsset | null>> = {
   "/temple": AARTI_IMAGE,
   "/about": HERO_IMAGE && { ...HERO_IMAGE, position: "50% 22%" },
