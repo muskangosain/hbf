@@ -65,6 +65,8 @@ export type ImageAsset = {
   alt: string;
   /** CSS object-position for the crop focus when the image is cropped to fit, e.g. "50% 40%". */
   position?: string;
+  /** In a page banner, show it in an arched frame beside the title instead of behind it (for portrait photos). */
+  frame?: "arch";
 };
 
 /** Hero banner image. `null` renders the placeholder frame. Source: public/hero-original.jpeg. */
@@ -115,8 +117,17 @@ function galleryImage(src: string, position?: string): ImageAsset | null {
   return img ? { ...img, ...(position ? { position } : {}) } : null;
 }
 
+/** The founder carrying the aarti, from Muskan's Drive folder (December 2026). */
+export const AARTI_IMAGE: ImageAsset = {
+  src: "/media/aarti.jpg",
+  alt: "The founder, in white with a maroon-bordered angavastra, carrying a lit aarti thali through a doorway.",
+  position: "50% 30%",
+  frame: "arch",
+};
+
 /** Photo behind each inner page's banner. Pages left out get the jaali and mandala. */
 export const PAGE_BANNERS: Partial<Record<string, ImageAsset | null>> = {
+  "/temple": AARTI_IMAGE,
   "/about": HERO_IMAGE && { ...HERO_IMAGE, position: "50% 22%" },
   "/history": galleryImage("/gallery/udghatan-1997.jpg", "50% 35%"),
   "/sewa": galleryImage("/gallery/bhog.jpg", "50% 60%"),

@@ -15,17 +15,19 @@ type PageHeaderProps = {
  * Hindi and English names over a dark photo or a lattice, and a marigold edge.
  */
 export function PageHeader({ hindi, title, intro, image }: PageHeaderProps) {
+  const framed = image?.frame === "arch" ? image : null;
+  const behind = framed ? null : image;
   return (
     <section className="relative isolate overflow-hidden bg-forest-900 text-cream-50">
-      {image ? (
+      {behind ? (
         <Image
-          src={image.src}
+          src={behind.src}
           alt=""
           fill
           priority
           sizes="100vw"
           className="ken-burns -z-10 object-cover opacity-70"
-          style={image.position ? { objectPosition: image.position } : undefined}
+          style={behind.position ? { objectPosition: behind.position } : undefined}
         />
       ) : (
         <>
@@ -50,11 +52,26 @@ export function PageHeader({ hindi, title, intro, image }: PageHeaderProps) {
 
       <Toran />
 
-      <div className="mx-auto w-full max-w-7xl px-4 pt-14 pb-16 sm:px-6 lg:px-8 lg:pt-20 lg:pb-24">
-        <p className="devanagari text-2xl text-marigold-300 sm:text-3xl">{hindi}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl text-cream-50 sm:text-5xl lg:text-6xl">{title}</h1>
-        <Flourish tone="dark" className="mt-7" />
-        {intro && <p className="mt-6 max-w-2xl text-lg text-cream-200">{intro}</p>}
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8 lg:pt-20 lg:pb-24">
+        <div>
+          <p className="devanagari text-2xl text-marigold-300 sm:text-3xl">{hindi}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl text-cream-50 sm:text-5xl lg:text-6xl">{title}</h1>
+          <Flourish tone="dark" className="mt-7" />
+          {intro && <p className="mt-6 max-w-2xl text-lg text-cream-200">{intro}</p>}
+        </div>
+        {framed && (
+          <div className="arch relative hidden h-96 w-72 overflow-hidden shadow-lift ring-4 ring-marigold-400/70 ring-offset-4 ring-offset-forest-900 lg:block">
+            <Image
+              src={framed.src}
+              alt={framed.alt}
+              fill
+              priority
+              sizes="18rem"
+              className="object-cover"
+              style={framed.position ? { objectPosition: framed.position } : undefined}
+            />
+          </div>
+        )}
       </div>
 
       <div
