@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Flourish } from "@/components/ornaments";
+import { Flourish, Jaali, Toran } from "@/components/ornaments";
 import Image from "next/image";
 import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
@@ -32,7 +32,9 @@ export default function StoriesPage() {
 function PrintedCopies() {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-card bg-forest-800 px-6 py-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:py-16">
+      <div className="reveal relative isolate overflow-hidden rounded-card bg-forest-800 px-6 pt-16 pb-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:pt-20 lg:pb-16">
+        <Toran className="absolute top-0 right-0 left-0" />
+        <Jaali className="-z-10 text-marigold-300/[0.07]" />
         <span
           aria-hidden
           className="devanagari absolute -right-4 -bottom-14 hidden text-[12rem] leading-none text-forest-700/40 select-none lg:block"
