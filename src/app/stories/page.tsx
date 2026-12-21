@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Flourish } from "@/components/ornaments";
 import Image from "next/image";
 import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
@@ -83,7 +84,7 @@ function Library() {
         <div>
           <p className="devanagari text-2xl text-saffron-600">ग्रन्थ</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Books to read</h2>
-          <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          <Flourish className="mt-6" />
         </div>
         <p className="max-w-md text-[0.95rem] text-ink-500">
           Each book is a PDF. Read opens it in a new tab; Download saves it to your

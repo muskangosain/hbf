@@ -1,4 +1,5 @@
 import { FaqBot } from "@/components/faq-bot";
+import { Flourish } from "@/components/ornaments";
 
 /** Section 3: trending queries with a chat-style FAQ bot. */
 export function TrendingQueries() {
@@ -8,7 +9,7 @@ export function TrendingQueries() {
         <div className="lg:sticky lg:top-28">
           <p className="devanagari text-2xl text-saffron-600">जिज्ञासा</p>
           <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">Trending queries</h2>
-          <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          <Flourish className="mt-6" />
           <p className="mt-6 max-w-md text-lg text-ink-500">
             The questions devotees ask most, answered in English and Hindi.
             Pick one of the trending questions or type your own.

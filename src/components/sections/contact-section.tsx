@@ -1,4 +1,5 @@
 import { MailIcon, WhatsappIcon } from "@/components/icons";
+import { Flourish } from "@/components/ornaments";
 import { SocialLinks } from "@/components/social-links";
 import { CONTACT, SITE, WHATSAPP_CHAT_URL } from "@/lib/site";
 
@@ -10,7 +11,7 @@ export function ContactSection() {
         <div>
           <p className="devanagari text-2xl text-saffron-600">संपर्क</p>
           <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">Contact us</h2>
-          <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          <Flourish className="mt-6" />
           <p className="mt-6 max-w-xl text-lg text-ink-500">
             For sewa, darshan guidance, or anything else, write to us. WhatsApp
             is the quickest way to reach the trust.

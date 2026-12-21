@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Flourish } from "@/components/ornaments";
 import { PAGE_BANNERS } from "@/lib/site";
 import Link from "next/link";
 import { ChapterSection, Fact } from "@/components/chapter-section";
@@ -185,7 +186,7 @@ function BihariJiIntro() {
         <div>
           <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{BIHARI_JI.hindi}</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">{BIHARI_JI.name}</h2>
-          <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          <Flourish className="mt-6" />
           <p className="mt-6 max-w-md text-lg text-ink-500">{BIHARI_JI.intro}</p>
         </div>
 

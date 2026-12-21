@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Flourish } from "@/components/ornaments";
 import Image from "next/image";
 import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
@@ -70,7 +71,7 @@ function HowToOffer() {
         <div>
           <p className="devanagari text-2xl text-saffron-600">सेवा कैसे करें</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">How to offer sewa</h2>
-          <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          <Flourish className="mt-6" />
           <p className="mt-6 max-w-md text-lg text-ink-500">
             There is no form to fill. Pick a sewa, send us a message, and the
             trust arranges the rest.
@@ -148,7 +149,7 @@ function CategorySection({
       <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{category.hindi}</p>
         <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">{category.title}</h2>
-        <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+        <Flourish className="mt-6" />
         <p className="mt-6 max-w-2xl text-lg text-ink-500">{category.intro}</p>
 
         <nav aria-label={`${category.title} groups`} className="mt-8 flex flex-wrap gap-2">

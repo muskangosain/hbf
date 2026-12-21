@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Flourish } from "@/components/ornaments";
 import { YearsSince } from "@/components/year";
 import type { Chapter } from "@/content/chapter";
 
@@ -40,7 +41,7 @@ export function ChapterSection({
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{chapter.hindi}</p>
             <h2 className="mt-2 text-3xl sm:text-4xl">{chapter.title}</h2>
-            <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+            <Flourish className="mt-6" />
           </div>
 
           <div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flourish } from "@/components/ornaments";
 import { PostCard } from "@/components/post-card";
 import { getLatestPosts } from "@/lib/blog";
 
@@ -13,7 +14,7 @@ export async function FounderBlogs() {
           <div>
             <p className="devanagari text-2xl text-saffron-600">संस्थापक की कलम से</p>
             <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">From the founder</h2>
-            <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+            <Flourish className="mt-6" />
             <p className="mt-6 max-w-xl text-lg text-ink-500">
               Reflections on sewa, the mandir and life in Vrindavan, written by
               the founder of the trust.

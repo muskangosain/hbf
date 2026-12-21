@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Flourish } from "@/components/ornaments";
 import Link from "next/link";
 import { DonateUpi } from "@/components/donate-upi";
 import { PhoneIcon, WhatsappIcon } from "@/components/icons";
@@ -91,7 +92,7 @@ function WaysToGive() {
       <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">दान कैसे करें</p>
         <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">Ways to give</h2>
-        <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+        <Flourish className="mt-6" />
         <p className="mt-6 max-w-2xl text-lg text-ink-500">
           UPI is the quickest. Bank transfer works from anywhere, including
           abroad. Cheques and in-person donations are received at Vrindavan.
@@ -208,7 +209,7 @@ function Causes() {
         <div>
           <p className="devanagari text-2xl text-saffron-600">आपका दान कहाँ जाता है</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Where your donation goes</h2>
-          <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
+          <Flourish className="mt-6" />
           <p className="mt-6 max-w-md text-lg text-ink-500">
             The trust runs its sewa directly, so a donation turns into bhog,
             meals, clothing and care within days. To offer one particular sewa
