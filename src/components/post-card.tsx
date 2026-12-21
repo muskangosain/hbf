@@ -9,12 +9,6 @@ export function PostCard({ post }: { post: Post }) {
         aria-hidden
         className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-saffron-500 via-marigold-400 to-lotus-400"
       />
-      <span
-        aria-hidden
-        className="devanagari pointer-events-none absolute -right-2 -bottom-8 text-[7rem] leading-none text-marigold-200/45 transition group-hover:text-marigold-200/80"
-      >
-        {post.titleHi.charAt(0)}
-      </span>
       <Lotus className="h-5 w-10" />
       <p className="mt-4 text-xs font-medium tracking-wide text-ink-300 uppercase">
         {post.dateLabel} · {post.readingMinutes} min read
