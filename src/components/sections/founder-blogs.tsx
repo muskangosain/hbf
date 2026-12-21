@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Flourish } from "@/components/ornaments";
+import { Flourish, Jaali } from "@/components/ornaments";
 import { PostCard } from "@/components/post-card";
 import { getLatestPosts } from "@/lib/blog";
 
@@ -8,8 +8,9 @@ export async function FounderBlogs() {
   const posts = await getLatestPosts(3);
 
   return (
-    <section id="blog" className="border-y border-cream-300 bg-cream-200/50">
-      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section id="blog" className="relative isolate border-y border-cream-300 bg-cream-200/60">
+      <Jaali className="-z-10 text-earth-300/15" />
+      <div className="reveal mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="devanagari text-2xl text-saffron-600">संस्थापक की कलम से</p>
