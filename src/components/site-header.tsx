@@ -9,6 +9,7 @@ import { DesktopNavLinks, DesktopNavList } from "./nav-links";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-cream-300/80 bg-cream-100/90 backdrop-blur">
+      <div aria-hidden className="h-1 bg-linear-to-r from-forest-600 via-marigold-400 to-saffron-500" />
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3" aria-label={SITE.name}>
           <Image
@@ -17,7 +18,7 @@ export function SiteHeader() {
             width={44}
             height={44}
             priority
-            className="size-11 rounded-full shadow-soft"
+            className="size-11 rounded-full shadow-soft ring-2 ring-marigold-300/70 ring-offset-2 ring-offset-cream-100"
           />
           <span className="flex flex-col leading-none">
             <span className="devanagari text-xl text-saffron-600 transition group-hover:text-saffron-700">
@@ -35,7 +36,7 @@ export function SiteHeader() {
           </Suspense>
           <Link
             href={DONATE.href}
-            className="ml-3 rounded-full bg-marigold-400 px-5 py-2.5 text-[0.95rem] font-semibold text-ink-900 shadow-soft transition hover:bg-marigold-500"
+            className="ml-3 rounded-full bg-marigold-400 px-5 py-2.5 text-[0.95rem] font-semibold text-ink-900 shadow-soft ring-4 ring-marigold-400/20 transition hover:-translate-y-0.5 hover:bg-marigold-500"
           >
             {DONATE.label}
           </Link>
