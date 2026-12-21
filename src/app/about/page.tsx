@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAGE_BANNERS } from "@/lib/site";
 import Link from "next/link";
 import { ChapterSection, Fact } from "@/components/chapter-section";
 import { PageHeader } from "@/components/page-header";
@@ -27,6 +28,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
+        image={PAGE_BANNERS["/about"]}
         hindi={item.hindi}
         title={item.title}
         intro="The trust takes its name from Shri Haridas Bihari: Swami Shri Haridas Ji Maharaj, and his beloved Shri Banke Bihari Ji Maharaj, who appeared through his worship in Nidhivan. Here, in the founder's words, is who they are."

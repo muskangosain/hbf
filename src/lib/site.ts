@@ -110,6 +110,19 @@ export const GALLERY_IMAGES: readonly ImageAsset[] = [
   },
 ];
 
+function galleryImage(src: string, position?: string): ImageAsset | null {
+  const img = GALLERY_IMAGES.find((g) => g.src === src);
+  return img ? { ...img, ...(position ? { position } : {}) } : null;
+}
+
+/** Photo behind each inner page's banner. Pages left out get the jaali and mandala. */
+export const PAGE_BANNERS: Partial<Record<string, ImageAsset | null>> = {
+  "/about": HERO_IMAGE && { ...HERO_IMAGE, position: "50% 22%" },
+  "/history": galleryImage("/gallery/udghatan-1997.jpg", "50% 35%"),
+  "/sewa": galleryImage("/gallery/bhog.jpg", "50% 60%"),
+  "/donate": galleryImage("/gallery/bhandara.jpg", "50% 45%"),
+};
+
 export type VideoAsset = {
   /** MP4 under public/, H.264 so it plays everywhere. */
   src: string;

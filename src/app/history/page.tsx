@@ -14,7 +14,7 @@ import {
   YEARS_OF_SEWA,
 } from "@/content/history";
 import { DONATE, NAV_ITEMS } from "@/lib/nav";
-import { SITE } from "@/lib/site";
+import { SITE, PAGE_BANNERS } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/history")!;
 
@@ -27,6 +27,7 @@ export default function HistoryPage() {
   return (
     <>
       <PageHeader
+        image={PAGE_BANNERS["/history"]}
         hindi={item.hindi}
         title={item.title}
         intro="The story of the trust in the founder's own words: how it began in Vrindavan, and the sewa that has filled the years since."

@@ -13,7 +13,7 @@ import {
   type SewaGroup,
 } from "@/content/sewa";
 import { NAV_ITEMS } from "@/lib/nav";
-import { CALL_URL, CONTACT, GALLERY_IMAGES, type ImageAsset, whatsappChatUrl } from "@/lib/site";
+import { CALL_URL, CONTACT, GALLERY_IMAGES, type ImageAsset, whatsappChatUrl, PAGE_BANNERS } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/sewa")!;
 
@@ -47,6 +47,7 @@ export default function SewaPage() {
   return (
     <>
       <PageHeader
+        image={PAGE_BANNERS["/sewa"]}
         hindi={item.hindi}
         title={item.title}
         intro="Every sewa here is offered in your name through the trust in Vrindavan: for Thakur Ji Maharaj, and for the devotees and people of Braj who need it most."

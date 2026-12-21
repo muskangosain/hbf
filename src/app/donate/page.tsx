@@ -12,7 +12,7 @@ import {
   type BankDetails,
 } from "@/content/donate";
 import { NAV_ITEMS } from "@/lib/nav";
-import { CALL_URL, CONTACT, whatsappChatUrl } from "@/lib/site";
+import { CALL_URL, CONTACT, whatsappChatUrl, PAGE_BANNERS } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/donate")!;
 
@@ -26,6 +26,7 @@ export default function DonatePage() {
   return (
     <>
       <PageHeader
+        image={PAGE_BANNERS["/donate"]}
         hindi={item.hindi}
         title={item.title}
         intro="Every donation becomes sewa in Vrindavan: bhog and shringar for Thakur Ji, food and clothing for those in need, and care for pilgrims. Give by UPI, bank transfer or in person."
