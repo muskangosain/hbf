@@ -1,4 +1,5 @@
 import { WhatsappIcon } from "@/components/icons";
+import { Jaali, Mandala, Toran } from "@/components/ornaments";
 import { WHATSAPP_COMMUNITY_URL } from "@/lib/site";
 
 /** Section 5: WhatsApp community as the trust's newsletter. */
@@ -7,11 +8,12 @@ export function WhatsappCommunity() {
 
   return (
     <section id="community" className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-card bg-forest-800 px-6 py-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:py-16">
-        <WhatsappIcon
-          aria-hidden
-          className="absolute -right-12 -bottom-12 size-72 text-forest-700/70"
-        />
+      <div className="reveal relative isolate overflow-hidden rounded-card bg-forest-800 px-6 pt-16 pb-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:pt-20 lg:pb-16">
+        <Toran className="absolute top-0 right-0 left-0" />
+        <Jaali className="-z-10 text-marigold-300/[0.07]" />
+        <div aria-hidden className="absolute -right-24 -bottom-24 -z-10 size-96">
+          <Mandala className="slow-spin size-full text-marigold-300/20" />
+        </div>
 
         <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
