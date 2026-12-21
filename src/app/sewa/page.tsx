@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PhoneIcon, WhatsappIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
-import { ClothingCard, SewaCard } from "@/components/sewa-card";
+import { Amount, OfferButton, SewaRow, Tag } from "@/components/sewa-card";
 import {
+  CLOTHING_SEWA,
   MANAVTA_SEWA,
   SEWA_CAMPS,
   SEWA_CATEGORIES,
@@ -11,7 +13,7 @@ import {
   type SewaGroup,
 } from "@/content/sewa";
 import { NAV_ITEMS } from "@/lib/nav";
-import { CALL_URL, CONTACT, whatsappChatUrl } from "@/lib/site";
+import { CALL_URL, CONTACT, GALLERY_IMAGES, type ImageAsset, whatsappChatUrl } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/sewa")!;
 
@@ -52,9 +54,7 @@ export default function SewaPage() {
       <HowToOffer />
       <CategorySection category={THAKUR_JI_SEWA} tone="cream" />
       <CategorySection category={MANAVTA_SEWA} tone="paper">
-        <div className="mt-14">
-          <ClothingCard />
-        </div>
+        <ClothingGroup />
         <CampsNote />
       </CategorySection>
       <OtherSewa />
@@ -150,37 +150,141 @@ function CategorySection({
         <span aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-marigold-400" />
         <p className="mt-6 max-w-2xl text-lg text-ink-500">{category.intro}</p>
 
-        {category.groups.map((group) => (
-          <Group key={group.id} group={group} />
-        ))}
-        {children}
+        <nav aria-label={`${category.title} groups`} className="mt-8 flex flex-wrap gap-2">
+          {category.groups.map((g) => (
+            <a
+              key={g.id}
+              href={`#${g.id}`}
+              className="rounded-full border border-cream-300 bg-cream-50 px-3.5 py-1.5 text-sm text-forest-800 transition hover:border-forest-300 hover:bg-forest-50"
+            >
+              {g.title}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-6">
+          {category.groups.map((group) => (
+            <Group key={group.id} group={group} />
+          ))}
+          {children}
+        </div>
       </div>
     </section>
   );
 }
 
+/** Photos from the gallery that show a group's sewa being done, keyed by group id. */
+const GROUP_PHOTOS: Record<string, ImageAsset | undefined> = {
+  bhog: photo("/gallery/bhog.jpg"),
+  utsav: photo("/gallery/bhandara.jpg"),
+  "anna-jal": photo("/gallery/prasad.jpg"),
+  [CLOTHING_SEWA.id]: photo("/gallery/vastra-vitaran.jpg"),
+};
+
+function photo(src: string) {
+  return GALLERY_IMAGES.find((img) => img.src === src);
+}
+
+/**
+ * A group sits in two columns on wide screens: its heading (and photo, when
+ * there is one) stays in view on the left while the list scrolls on the right.
+ */
+function GroupLayout({
+  id,
+  hindi,
+  title,
+  intro,
+  count,
+  children,
+}: {
+  id: string;
+  hindi: string;
+  title: string;
+  intro: string;
+  count?: number;
+  children: React.ReactNode;
+}) {
+  const img = GROUP_PHOTOS[id];
+  return (
+    <div
+      id={id}
+      className="grid scroll-mt-24 gap-8 border-t border-cream-300 py-14 first:border-t-0 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16 lg:py-16"
+    >
+      <header className="lg:sticky lg:top-28 lg:self-start">
+        <p className="devanagari text-xl text-saffron-600">{hindi}</p>
+        <h3 className="mt-1 text-2xl sm:text-3xl">{title}</h3>
+        <p className="mt-3 text-ink-500">{intro}</p>
+        {count !== undefined && (
+          <p className="mt-4 text-xs font-semibold tracking-[0.2em] text-marigold-700 uppercase">
+            {count} sewas
+          </p>
+        )}
+        {img && (
+          <div className="relative mt-6 hidden aspect-[4/3] overflow-hidden rounded-card shadow-soft sm:block">
+            <Image
+              src={img.src}
+              alt={img.alt}
+              fill
+              sizes="(min-width: 1024px) 22rem, 100vw"
+              className="object-cover"
+              style={img.position ? { objectPosition: img.position } : undefined}
+            />
+          </div>
+        )}
+      </header>
+      <div>{children}</div>
+    </div>
+  );
+}
+
 function Group({ group }: { group: SewaGroup }) {
   return (
-    <div className="mt-14">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h3 className="text-2xl">{group.title}</h3>
-        <p className="devanagari text-lg text-earth-500">{group.hindi}</p>
-      </div>
-      <p className="mt-2 max-w-2xl text-ink-500">{group.intro}</p>
-      <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <GroupLayout
+      id={group.id}
+      hindi={group.hindi}
+      title={group.title}
+      intro={group.intro}
+      count={group.sewas.length}
+    >
+      <ul>
         {group.sewas.map((sewa) => (
-          <li key={sewa.id}>
-            <SewaCard sewa={sewa} />
+          <SewaRow key={sewa.id} sewa={sewa} />
+        ))}
+      </ul>
+    </GroupLayout>
+  );
+}
+
+function ClothingGroup() {
+  const c = CLOTHING_SEWA;
+  return (
+    <GroupLayout id={c.id} hindi={c.hindi} title={c.title} intro={c.about}>
+      <Tag>{c.tag}</Tag>
+      <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-ink-300 uppercase">
+        What can be given
+      </p>
+      <ul className="mt-3 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+        {c.items.map((item) => (
+          <li
+            key={item.name}
+            className="flex items-baseline justify-between gap-2 border-b border-cream-300 py-2.5 text-ink-700"
+          >
+            {item.name}
+            <span className="devanagari text-earth-500">{item.hindi}</span>
           </li>
         ))}
       </ul>
-    </div>
+      <div className="mt-6 flex items-center justify-between gap-4 rounded-card bg-cream-100 px-5 py-4">
+        <Amount sewa={{ amount: c.amount }} />
+        <OfferButton name={c.title} hindi={c.hindi} />
+      </div>
+    </GroupLayout>
   );
 }
 
 function CampsNote() {
   return (
-    <div className="mt-8 rounded-card border border-dashed border-earth-300 bg-cream-100 p-6 sm:p-8">
+    <div className="mt-4 rounded-card border border-dashed border-earth-300 bg-cream-100 p-6 sm:p-8">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="devanagari text-xl text-saffron-600">{SEWA_CAMPS.hindi}</p>
