@@ -13,7 +13,7 @@
  */
 
 export type FaqLink = {
-  href: "/about" | "/history" | "/stories" | "/sewa" | "/temple" | "/festivals" | "/donate";
+  href: "/about" | "/history" | "/stories" | "/sewa" | "/temple" | "/donate";
   label: string;
 };
 
@@ -186,8 +186,8 @@ export const FAQS: readonly Faq[] = [
     id: "festivals",
     q: "Which festivals are celebrated at Banke Bihari Ji?",
     qHi: "बांके बिहारी जी के मुख्य उत्सव कौन से हैं?",
-    a: "The grandest days are Bihar Panchami, Thakur Ji's appearance day; Holi, with Phoolon ki Holi and Rangbharni Ekadashi; Janmashtami, with the only Mangala Aarti of the year; Jhulan Yatra in Shravan; Radhashtami; Akshaya Tritiya, the one day of charan darshan; and Sharad Purnima, when Thakur Ji holds the bansi. The Festivals page has this year's dates.",
-    aHi: "सबसे बड़े उत्सव हैं: बिहार पंचमी, ठाकुर जी का प्राकट्य दिवस; होली, फूलों की होली और रंगभरनी एकादशी सहित; जन्माष्टमी, वर्ष की एकमात्र मंगला आरती के साथ; श्रावण में झूलन यात्रा; राधाष्टमी; अक्षय तृतीया, वर्ष का एकमात्र चरण दर्शन; और शरद पूर्णिमा, जब ठाकुर जी बंसी धारण करते हैं। उत्सव पृष्ठ पर इस वर्ष की तिथियाँ हैं।",
+    a: "The grandest days are Bihar Panchami, Thakur Ji's appearance day; Holi, with Phoolon ki Holi and Rangbharni Ekadashi; Janmashtami, with the only Mangala Aarti of the year; Jhulan Yatra in Shravan; Radhashtami; Akshaya Tritiya, the one day of charan darshan; and Sharad Purnima, when Thakur Ji holds the bansi.",
+    aHi: "सबसे बड़े उत्सव हैं: बिहार पंचमी, ठाकुर जी का प्राकट्य दिवस; होली, फूलों की होली और रंगभरनी एकादशी सहित; जन्माष्टमी, वर्ष की एकमात्र मंगला आरती के साथ; श्रावण में झूलन यात्रा; राधाष्टमी; अक्षय तृतीया, वर्ष का एकमात्र चरण दर्शन; और शरद पूर्णिमा, जब ठाकुर जी बंसी धारण करते हैं।",
     keywords: [
       "festival", "utsav", "tyohar", "tyohaar", "holi", "janmashtami", "jhulan", "jhula",
       "radhashtami", "radha ashtami", "akshaya tritiya", "sharad purnima", "diwali", "deepawali",
@@ -196,20 +196,19 @@ export const FAQS: readonly Faq[] = [
       "उत्सव", "त्योहार", "त्यौहार", "होली", "जन्माष्टमी", "झूलन", "राधाष्टमी", "अक्षय तृतीया",
       "शरद पूर्णिमा", "दिवाली", "कैलेंडर", "तिथि", "तिथियाँ", "चरण दर्शन", "बंसी",
     ],
-    link: { href: "/festivals", label: "See the festival calendar" },
   },
   {
     id: "bihar-panchami",
     q: "When is Bihar Panchami?",
     qHi: "बिहार पंचमी कब है?",
-    a: "Bihar Panchami marks the appearance day of Thakur Shri Banke Bihari Ji, revealed by Swami Shri Haridas Ji in Nidhivan. It falls on Margashirsha Shukla Panchami, which in 2026 is Monday, 14 December. The Festivals page has the full year's calendar.",
-    aHi: "बिहार पंचमी ठाकुर श्री बांके बिहारी जी का प्राकट्य दिवस है, जब स्वामी श्री हरिदास जी ने उन्हें निधिवन में प्रकट किया। यह मार्गशीर्ष शुक्ल पंचमी को आता है, जो 2026 में सोमवार, 14 दिसंबर को है। उत्सव पृष्ठ पर पूरे वर्ष का कैलेंडर है।",
+    a: "Bihar Panchami marks the appearance day of Thakur Shri Banke Bihari Ji, revealed by Swami Shri Haridas Ji in Nidhivan. It falls on Margashirsha Shukla Panchami, which in 2026 is Monday, 14 December.",
+    aHi: "बिहार पंचमी ठाकुर श्री बांके बिहारी जी का प्राकट्य दिवस है, जब स्वामी श्री हरिदास जी ने उन्हें निधिवन में प्रकट किया। यह मार्गशीर्ष शुक्ल पंचमी को आता है, जो 2026 में सोमवार, 14 दिसंबर को है।",
     keywords: [
       "bihar panchami", "panchami", "appearance", "appearance day", "prakatya", "prakat",
       "prakatya diwas", "birthday", "december",
       "बिहार पंचमी", "पंचमी", "प्राकट्य", "प्राकट्य दिवस", "दिसंबर", "जन्मदिन",
     ],
-    link: { href: "/festivals", label: "See the festival calendar" },
+    link: { href: "/about", label: "How Bihar Panchami is celebrated" },
   },
   {
     id: "nidhivan",

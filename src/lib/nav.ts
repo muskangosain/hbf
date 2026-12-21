@@ -1,5 +1,5 @@
 export type NavItem = {
-  href: "/" | "/about" | "/history" | "/stories" | "/sewa" | "/temple" | "/festivals" | "/donate";
+  href: "/" | "/about" | "/history" | "/stories" | "/sewa" | "/temple" | "/donate";
   label: string;
   hindi: string;
   /** Full title used on the page itself, when longer than the nav label. */
@@ -53,13 +53,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     hindi: "मंदिर",
     title: "The Temple and Its History",
     blurb: "Shri Banke Bihari Mandir, Vrindavan: its appearance, timings and story.",
-  },
-  {
-    href: "/festivals",
-    label: "Festivals",
-    hindi: "उत्सव",
-    title: "Upcoming Festivals",
-    blurb: "The festival calendar for the year ahead.",
   },
   {
     href: "/donate",

@@ -128,13 +128,6 @@ function Pragatyotsav() {
           </li>
         ))}
       </ol>
-      <Link
-        href="/festivals"
-        className="mt-8 inline-flex items-center gap-2 font-semibold text-forest-800 underline decoration-marigold-400 decoration-2 underline-offset-4 transition hover:text-forest-600"
-      >
-        See this year&apos;s festival dates
-        <span aria-hidden>→</span>
-      </Link>
     </ChapterSection>
   );
 }
