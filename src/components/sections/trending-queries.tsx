@@ -1,11 +1,13 @@
 import { FaqBot } from "@/components/faq-bot";
-import { Flourish } from "@/components/ornaments";
+import { Flourish, Jaali, PeacockFeather } from "@/components/ornaments";
 
 /** Section 3: trending queries with a chat-style FAQ bot. */
 export function TrendingQueries() {
   return (
-    <section id="queries" className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start lg:gap-16">
+    <section id="queries" className="relative isolate overflow-clip bg-forest-50">
+      <Jaali className="-z-10 text-forest-300/20" />
+      <PeacockFeather className="absolute -bottom-6 left-[38%] -z-10 hidden h-80 rotate-[18deg] opacity-80 lg:block" />
+      <div className="reveal mx-auto grid w-full max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:items-start lg:gap-16 lg:px-8 lg:py-28">
         <div className="lg:sticky lg:top-28">
           <p className="devanagari text-2xl text-saffron-600">जिज्ञासा</p>
           <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">Trending queries</h2>
