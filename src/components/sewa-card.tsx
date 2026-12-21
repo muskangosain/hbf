@@ -39,7 +39,7 @@ export function SewaRow({ sewa }: { sewa: Sewa }) {
         <p className="max-w-xl text-[0.95rem] text-ink-500">{sewa.about}</p>
         {sewa.tag && <Tag>{sewa.tag}</Tag>}
       </div>
-      <div className="mt-4 self-end [grid-area:price] sm:mt-0.5 sm:self-baseline sm:text-right">
+      <div className="mt-4 self-center [grid-area:price] sm:mt-0.5 sm:self-baseline sm:text-right">
         <Amount sewa={sewa} />
       </div>
       <div className="mt-4 flex items-center justify-self-end [grid-area:offer] sm:mt-2 sm:self-start">
@@ -78,10 +78,11 @@ export function OfferButton({ name, hindi }: { name: string; hindi: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Offer ${name} on WhatsApp`}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-forest-700 px-3.5 py-1.5 text-sm font-semibold text-forest-800 transition hover:bg-forest-700 hover:text-cream-50"
+      className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-marigold-400 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-ink-900 shadow-soft ring-1 ring-marigold-500/40 transition hover:-translate-y-0.5 hover:bg-marigold-500 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700"
     >
       <WhatsappIcon className="size-4" />
-      Offer
+      Offer sewa
+      <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
     </a>
   );
 }

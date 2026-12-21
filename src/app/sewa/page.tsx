@@ -297,7 +297,7 @@ function CampsNote() {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-forest-700 px-5 py-2.5 text-sm font-semibold text-forest-800 transition hover:bg-forest-50"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-marigold-400 px-5 py-2.5 text-sm font-semibold text-ink-900 shadow-soft ring-1 ring-marigold-500/40 transition hover:-translate-y-0.5 hover:bg-marigold-500 hover:shadow-lift"
         >
           <WhatsappIcon className="size-4" />
           Ask about camps
