@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 /**
  * Logos of the platforms the trust is on, drawn in their brand colours.
@@ -22,10 +22,8 @@ const PATHS = {
 
 export type Brand = keyof typeof PATHS;
 
-const INSTAGRAM_GRADIENT = "brand-instagram-gradient";
-
-const FILLS: Record<Brand, string> = {
-  instagram: `url(#${INSTAGRAM_GRADIENT})`,
+/** Instagram's fill is a gradient, set per icon in BrandIcon. */
+const FILLS: Record<Exclude<Brand, "instagram">, string> = {
   x: "#000000",
   facebook: "#0866FF",
   whatsapp: "#25D366",
@@ -34,18 +32,21 @@ const FILLS: Record<Brand, string> = {
 };
 
 export function BrandIcon({ brand, ...props }: SVGProps<SVGSVGElement> & { brand: Brand }) {
+  // Each icon needs its own gradient id: when several share one, some browsers
+  // (Safari especially) resolve it to the wrong or a hidden copy and draw nothing.
+  const gradientId = `brand-instagram-${useId().replace(/:/g, "")}`;
   return (
     <svg viewBox="0 0 24 24" aria-hidden {...props}>
       {brand === "instagram" && (
         <defs>
-          <linearGradient id={INSTAGRAM_GRADIENT} x1="0" y1="1" x2="1" y2="0">
+          <linearGradient id={gradientId} x1="0" y1="1" x2="1" y2="0">
             <stop offset="0" stopColor="#FFD600" />
             <stop offset="0.5" stopColor="#FF0169" />
             <stop offset="1" stopColor="#D300C5" />
           </linearGradient>
         </defs>
       )}
-      <path fill={FILLS[brand]} d={PATHS[brand]} />
+      <path fill={brand === "instagram" ? `url(#${gradientId})` : FILLS[brand]} d={PATHS[brand]} />
     </svg>
   );
 }
