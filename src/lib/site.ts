@@ -125,6 +125,34 @@ export const AARTI_IMAGE: ImageAsset = {
   frame: "arch",
 };
 
+/**
+ * The founder being interviewed by news crews, from the same folder. The
+ * first leads as a tall tile. Channel names and dates are not confirmed yet,
+ * so captions stay general (an NDTV microphone is visible in the first).
+ */
+export const MEDIA_IMAGES: readonly ImageAsset[] = [
+  {
+    src: "/media/interview-ndtv.jpg",
+    alt: "The founder, in white with a red-bordered angavastra, answering a reporter's question into an NDTV microphone.",
+    position: "50% 30%",
+  },
+  {
+    src: "/media/interview-doorway.jpg",
+    alt: "A reporter interviewing the founder beside an old carved metal doorway.",
+    position: "50% 40%",
+  },
+  {
+    src: "/media/interview-crew.jpg",
+    alt: "A camera crew filming an interview with the founder, seated on an orange gaddi.",
+    position: "15% 50%",
+  },
+  {
+    src: "/media/interview-lane.jpg",
+    alt: "Reporters with phones and a microphone interviewing the founder in an old lane of wooden havelis.",
+    position: "60% 50%",
+  },
+];
+
 /** Photo behind each inner page's banner. Pages left out get the jaali and mandala. */
 export const PAGE_BANNERS: Partial<Record<string, ImageAsset | null>> = {
   "/temple": AARTI_IMAGE,

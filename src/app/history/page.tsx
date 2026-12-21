@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Jaali, Toran } from "@/components/ornaments";
+import Image from "next/image";
+import { Flourish, Jaali, Toran } from "@/components/ornaments";
 import Link from "next/link";
 import { ChapterSection, Fact } from "@/components/chapter-section";
 import { PageHeader } from "@/components/page-header";
@@ -15,7 +16,7 @@ import {
   YEARS_OF_SEWA,
 } from "@/content/history";
 import { DONATE, NAV_ITEMS } from "@/lib/nav";
-import { SITE, PAGE_BANNERS } from "@/lib/site";
+import { MEDIA_IMAGES, PAGE_BANNERS, SITE } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/history")!;
 
@@ -35,6 +36,7 @@ export default function HistoryPage() {
       />
       <Founding />
       <YearsOfSewa />
+      <InTheMedia />
       <Invitation />
     </>
   );
@@ -96,6 +98,57 @@ function YearsOfSewa() {
         <span aria-hidden>→</span>
       </Link>
     </ChapterSection>
+  );
+}
+
+/** Photos of the founder speaking to news crews. The first leads as a tall arched tile. */
+function InTheMedia() {
+  const [lead, ...rest] = MEDIA_IMAGES;
+  if (!lead) return null;
+  return (
+    <section id="media" className="scroll-mt-24 border-t border-cream-300 bg-cream-50/60">
+      <div className="reveal mx-auto grid w-full max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8 lg:py-24">
+        <div>
+          <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">मीडिया में</p>
+          <h2 className="mt-2 text-3xl sm:text-4xl">In the media</h2>
+          <Flourish className="mt-6" />
+          <p className="mt-6 max-w-md text-lg text-ink-500">
+            News channels come to Vrindavan to hear from the founder about Shri
+            Banke Bihari Ji and the life of the temple. A few moments from those
+            interviews.
+          </p>
+        </div>
+
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:grid-rows-[13rem_13rem] lg:grid-rows-[15rem_15rem]">
+          <li className="arch relative col-span-2 aspect-[4/5] overflow-hidden shadow-lift ring-4 ring-marigold-300/60 sm:col-span-1 sm:row-span-2 sm:aspect-auto">
+            <MediaPhoto img={lead} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 33vw, 100vw" />
+          </li>
+          {rest.map((img, i) => (
+            <li
+              key={img.src}
+              className={`relative aspect-[4/3] overflow-hidden rounded-card shadow-soft sm:aspect-auto ${
+                i === 0 ? "col-span-2" : ""
+              }`}
+            >
+              <MediaPhoto img={img} sizes="(min-width: 1024px) 24rem, 50vw" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function MediaPhoto({ img, sizes }: { img: (typeof MEDIA_IMAGES)[number]; sizes: string }) {
+  return (
+    <Image
+      src={img.src}
+      alt={img.alt}
+      fill
+      sizes={sizes}
+      className="object-cover transition duration-700 hover:scale-105"
+      style={img.position ? { objectPosition: img.position } : undefined}
+    />
   );
 }
 
