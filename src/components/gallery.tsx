@@ -18,16 +18,16 @@ const PLACEHOLDER_TINTS = [
   "from-cream-300 to-marigold-400",
 ];
 
-export function Gallery() {
+export function Gallery({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [tab, setTab] = useState<Tab>("images");
 
   return (
     <div>
       <div role="tablist" aria-label="Gallery" className="flex gap-2">
-        <TabButton active={tab === "images"} onClick={() => setTab("images")} icon={<ImageIcon className="size-4" />}>
+        <TabButton tone={tone} active={tab === "images"} onClick={() => setTab("images")} icon={<ImageIcon className="size-4" />}>
           Images
         </TabButton>
-        <TabButton active={tab === "videos"} onClick={() => setTab("videos")} icon={<VideoIcon className="size-4" />}>
+        <TabButton tone={tone} active={tab === "videos"} onClick={() => setTab("videos")} icon={<VideoIcon className="size-4" />}>
           Videos
         </TabButton>
       </div>
@@ -40,11 +40,13 @@ export function Gallery() {
 }
 
 function TabButton({
+  tone,
   active,
   onClick,
   icon,
   children,
 }: {
+  tone: "light" | "dark";
   active: boolean;
   onClick: () => void;
   icon: React.ReactNode;
@@ -56,11 +58,15 @@ function TabButton({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={
-        active
-          ? "inline-flex items-center gap-2 rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-soft"
-          : "inline-flex items-center gap-2 rounded-full border border-cream-300 bg-cream-50 px-5 py-2.5 text-sm font-semibold text-forest-800 transition hover:bg-forest-50"
-      }
+      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+        tone === "dark"
+          ? active
+            ? "bg-marigold-400 text-ink-900 shadow-soft"
+            : "border border-cream-50/25 bg-cream-50/5 text-cream-100 hover:bg-cream-50/15"
+          : active
+            ? "bg-forest-700 text-cream-50 shadow-soft"
+            : "border border-cream-300 bg-cream-50 text-forest-800 hover:bg-forest-50"
+      }`}
     >
       {icon}
       {children}
@@ -100,7 +106,7 @@ function ImagesGrid() {
         return (
           <figure
             key={img.src}
-            className={`relative overflow-hidden rounded-xl bg-cream-200 ${
+            className={`relative overflow-hidden rounded-xl bg-forest-800 ring-1 ring-marigold-300/20 ${
               lead ? "col-span-2 aspect-[4/3] lg:aspect-auto" : "aspect-[4/3]"
             }`}
           >
@@ -110,7 +116,7 @@ function ImagesGrid() {
               fill
               sizes={lead ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
               style={{ objectPosition: img.position }}
-              className="object-cover transition duration-500 hover:scale-105"
+              className="object-cover transition duration-700 hover:scale-110"
             />
           </figure>
         );
