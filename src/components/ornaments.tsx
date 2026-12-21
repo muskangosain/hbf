@@ -98,7 +98,7 @@ export function Flourish({
       {align === "center" && (
         <span className={`h-px flex-1 bg-linear-to-r from-transparent ${line} to-marigold-400`} />
       )}
-      <Lotus className="h-4 w-8 shrink-0" />
+      <Lotus className="h-5 w-10 shrink-0" />
       <span className={`h-px flex-1 bg-linear-to-l from-transparent ${line} to-marigold-400`} />
     </span>
   );
