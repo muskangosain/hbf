@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Flourish } from "@/components/ornaments";
+import { Flourish, Jaali } from "@/components/ornaments";
 import { YearsSince } from "@/components/year";
 import type { Chapter } from "@/content/chapter";
 
@@ -34,9 +34,12 @@ export function ChapterSection({
   return (
     <section
       id={chapter.id}
-      className={`scroll-mt-24 border-t border-cream-300 ${tone === "cream" ? "bg-cream-50/60" : ""}`}
+      className={`relative isolate scroll-mt-24 overflow-clip border-t ${
+        tone === "cream" ? "border-cream-300 bg-cream-50/60" : "border-marigold-200 bg-marigold-50"
+      }`}
     >
-      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      {tone === "paper" && <Jaali className="-z-10 text-marigold-400/[0.13]" />}
+      <div className="reveal mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{chapter.hindi}</p>
