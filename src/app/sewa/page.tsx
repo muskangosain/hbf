@@ -144,8 +144,11 @@ function CategorySection({
   return (
     <section
       id={category.id}
-      className={`scroll-mt-24 border-t border-cream-300 ${tone === "cream" ? "bg-cream-50/60" : ""}`}
+      className={`relative isolate scroll-mt-24 overflow-clip border-t ${
+        tone === "cream" ? "border-cream-300 bg-cream-50/60" : "border-marigold-200 bg-marigold-50"
+      }`}
     >
+      {tone === "paper" && <Jaali className="-z-10 text-marigold-400/[0.13]" />}
       <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <p className="devanagari text-2xl text-saffron-600 sm:text-3xl">{category.hindi}</p>
         <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl">{category.title}</h2>
