@@ -4,11 +4,23 @@ import { NAV_ITEMS } from "@/lib/nav";
 import { CONTACT, SITE, WHATSAPP_CHAT_URL } from "@/lib/site";
 import { MailIcon, PhoneIcon, PinIcon, WhatsappIcon } from "./icons";
 import { CopyrightBar } from "./copyright-bar";
+import { Jaali, Mandala, Toran } from "./ornaments";
 import { SocialLinks } from "./social-links";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t-2 border-marigold-400/70 bg-forest-900 text-cream-200">
+    <footer className="relative isolate mt-auto overflow-hidden bg-forest-900 text-cream-200">
+      <Toran />
+      <Jaali className="-z-10 text-marigold-300/[0.05]" />
+      <div aria-hidden className="absolute -bottom-40 -left-40 -z-10 size-[30rem]">
+        <Mandala className="slow-spin size-full text-marigold-300/10" />
+      </div>
+      <p
+        aria-hidden
+        className="devanagari pointer-events-none absolute right-4 bottom-10 -z-10 hidden text-[9rem] leading-none text-cream-50/[0.04] lg:block"
+      >
+        राधे राधे
+      </p>
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:gap-12 lg:px-8">
         <div>
           <div className="flex items-center gap-3">
