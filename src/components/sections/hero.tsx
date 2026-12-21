@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FallingPetals, Flourish, Toran } from "@/components/ornaments";
 import { LotusMark } from "@/components/site-header";
 import { DONATE } from "@/lib/nav";
 import { HERO_IMAGE, SITE } from "@/lib/site";
@@ -15,7 +16,7 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[50%_15%]"
+          className="ken-burns object-cover object-[50%_15%]"
         />
       ) : (
         <HeroPlaceholder />
@@ -25,6 +26,12 @@ export function Hero() {
         aria-hidden
         className="absolute inset-0 bg-linear-to-t from-forest-900 via-forest-900/55 to-forest-900/5"
       />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-linear-to-r from-forest-900/70 via-transparent to-transparent"
+      />
+      <FallingPetals />
+      <Toran className="absolute top-0 right-0 left-0" />
 
       <div className="relative mx-auto flex min-h-[clamp(560px,78vh,920px)] w-full max-w-7xl flex-col justify-end px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pb-24">
         <p className="devanagari text-xl leading-relaxed text-marigold-300 sm:text-2xl lg:text-3xl">
@@ -37,11 +44,12 @@ export function Hero() {
         <h1 className="mt-6 max-w-xl text-4xl text-cream-50 sm:text-5xl lg:text-6xl">
           {SITE.name}
         </h1>
+        <Flourish tone="dark" className="mt-6" />
         <p className="mt-5 max-w-xl text-lg text-cream-200 sm:text-xl">{SITE.tagline}.</p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link
             href={DONATE.href}
-            className="rounded-full bg-marigold-400 px-7 py-3.5 text-base font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
+            className="rounded-full bg-marigold-400 px-7 py-3.5 text-base font-semibold text-ink-900 shadow-lift ring-4 ring-marigold-400/25 transition hover:-translate-y-0.5 hover:bg-marigold-300"
           >
             {DONATE.label} · {DONATE.hindi}
           </Link>
@@ -53,6 +61,10 @@ export function Hero() {
           </Link>
         </div>
       </div>
+      <div
+        aria-hidden
+        className="relative h-1.5 bg-linear-to-r from-saffron-500 via-marigold-400 to-saffron-500"
+      />
     </section>
   );
 }
