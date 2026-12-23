@@ -3,12 +3,23 @@ import { Flourish, Jaali } from "@/components/ornaments";
 import { YearsSince } from "@/components/year";
 import type { Chapter } from "@/content/chapter";
 
-/** Replaces `{years}` in the founder's text with the years since `from`. */
-function withYears(text: string, from?: number) {
-  if (from === undefined) return text;
-  return text
-    .split("{years}")
-    .flatMap((part, i) => (i === 0 ? [part] : [<YearsSince key={i} from={from} />, part]));
+/**
+ * Replaces `{years}` in the founder's text with the years since `from`, and
+ * `{years:1864}` with the years since that year, so the counts stay true.
+ */
+export function withYears(text: string, from?: number): ReactNode {
+  const parts = text.split(/\{years(?::(\d{4}))?\}/);
+  if (parts.length === 1) return text;
+  // split() with a capture group interleaves: text, year?, text, year?, text…
+  const out: ReactNode[] = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    out.push(parts[i]);
+    if (i + 1 < parts.length) {
+      const since = parts[i + 1] ? Number(parts[i + 1]) : from;
+      out.push(since === undefined ? "{years}" : <YearsSince key={i} from={since} />);
+    }
+  }
+  return out;
 }
 
 function paragraphs(text: Chapter["text"]) {
