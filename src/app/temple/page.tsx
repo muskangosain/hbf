@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ChapterSection, withYears } from "@/components/chapter-section";
-import { Flourish, Jaali } from "@/components/ornaments";
+import { WhatsappIcon } from "@/components/icons";
+import { Flourish, Jaali, Toran } from "@/components/ornaments";
 import { PageHeader } from "@/components/page-header";
 import { YearsSince } from "@/components/year";
 import {
@@ -15,7 +17,7 @@ import {
   type TempleStop,
 } from "@/content/temple";
 import { NAV_ITEMS } from "@/lib/nav";
-import { PAGE_BANNERS } from "@/lib/site";
+import { PAGE_BANNERS, whatsappChatUrl } from "@/lib/site";
 
 const item = NAV_ITEMS.find((i) => i.href === "/temple")!;
 
@@ -44,6 +46,7 @@ export default function TemplePage() {
       <SevenTemples />
       <EighthTemple />
       <DarshanTimings />
+      <PlanVisit />
     </>
   );
 }
@@ -176,3 +179,45 @@ function SeasonCard({ season }: { season: DarshanSeason }) {
   );
 }
 
+const VISIT_MESSAGE =
+  "Radhe Radhe 🙏 I am planning to come to Vrindavan for Shri Banke Bihari Ji's darshan. Please guide me.";
+
+/** Closing band: offer a sewa, or ask the trust for help with the visit. */
+function PlanVisit() {
+  return (
+    <section className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="reveal relative isolate overflow-hidden rounded-card bg-forest-800 px-6 pt-16 pb-12 text-cream-50 shadow-lift sm:px-12 lg:px-16 lg:pt-20 lg:pb-16">
+        <Toran className="absolute top-0 right-0 left-0" />
+        <Jaali className="-z-10 text-marigold-300/[0.07]" />
+        <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <p className="devanagari text-2xl text-marigold-300">दर्शन को पधारें</p>
+            <h2 className="mt-2 text-3xl text-cream-50 sm:text-4xl">Coming for darshan?</h2>
+            <p className="mt-5 max-w-xl text-lg text-cream-200">
+              Message the trust before you travel, especially near festivals,
+              when timings and crowds change. Or offer a sewa to Thakur Ji in
+              your name on the day of your visit.
+            </p>
+          </div>
+          <div className="grid max-w-sm gap-3 sm:grid-cols-2 lg:ml-auto lg:w-full">
+            <Link
+              href="/sewa"
+              className="inline-flex items-center justify-center rounded-full bg-marigold-400 px-6 py-4 text-lg font-semibold text-ink-900 shadow-lift transition hover:bg-marigold-300"
+            >
+              Offer Sewa
+            </Link>
+            <a
+              href={whatsappChatUrl(VISIT_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-cream-50 px-6 py-4 text-lg font-semibold text-forest-800 shadow-lift transition hover:bg-cream-200"
+            >
+              <WhatsappIcon className="size-5 shrink-0" />
+              Ask us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
