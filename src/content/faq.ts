@@ -33,8 +33,8 @@ export const FAQS: readonly Faq[] = [
     id: "darshan-timings",
     q: "What are the darshan timings at Shri Banke Bihari Mandir?",
     qHi: "श्री बांके बिहारी मंदिर में दर्शन का समय क्या है?",
-    a: "Winter (mid-November to March): the mandir opens at 8:45 AM, Shringar Aarti is at 9:00 AM, Rajbhog from 12:00 to 12:30 PM, and the doors close after aarti at 1:00 PM. Evening: opens at 4:30 PM, Bhog from 7:30 to 8:00 PM, closes after aarti at 8:30 PM. Summer timings begin earlier in the morning and run later in the evening. Timings change on festival days.",
-    aHi: "शीतकाल (नवंबर मध्य से मार्च): मंदिर प्रातः 8:45 बजे खुलता है, श्रृंगार आरती 9:00 बजे, राजभोग 12:00 से 12:30 बजे, और दोपहर 1:00 बजे आरती के बाद पट बंद होते हैं। सायं: 4:30 बजे खुलता है, भोग 7:30 से 8:00 बजे, 8:30 बजे आरती के बाद पट बंद। ग्रीष्मकाल में समय प्रातः पहले और सायं देर तक रहता है। उत्सव के दिनों में समय बदलता है।",
+    a: "As given by the founder: in winter (from Dooj after Deepawali to Ekam after Holi), darshan is from 8:30 AM to 1:30 PM and from 4:30 PM to 9:30 PM. In summer (from Dooj after Holi to Ekam after Deepawali), it is from 7:30 AM to 12:30 PM and from 5:30 PM to 10:30 PM. Timings can change on festival days, so check with the trust before you travel.",
+    aHi: "संस्थापक के अनुसार: शीतकालीन (दीपावली बाद दौज से होली बाद एकम तक) दर्शन प्रातःकाल 8:30 से 1:30 बजे तक और संध्याकाल 4:30 से 9:30 बजे तक होते हैं। ग्रीष्मकालीन (होली बाद दौज से दीपावली बाद एकम तक) प्रातःकाल 7:30 से 12:30 बजे तक और संध्याकाल 5:30 से 10:30 बजे तक। उत्सव के दिनों में समय बदल सकता है, इसलिए आने से पहले ट्रस्ट से पूछ लें।",
     keywords: [
       "timing", "timings", "time", "darshan", "open", "opening", "close", "closing", "closed",
       "aarti", "hours", "khulta", "khulega", "khulne", "band", "bandh", "schedule",
