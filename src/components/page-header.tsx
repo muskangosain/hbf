@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { Flourish, Jaali, Toran } from "@/components/ornaments";
+import type { ReactNode } from "react";
 import type { ImageAsset } from "@/lib/site";
 
 type PageHeaderProps = {
   hindi: string;
   title: string;
-  intro?: string;
+  intro?: ReactNode;
   /** Photo behind the banner. Without one, a jaali fills it. */
   image?: ImageAsset | null;
 };
@@ -49,7 +50,7 @@ export function PageHeader({ hindi, title, intro, image }: PageHeaderProps) {
           <p className="devanagari text-2xl text-marigold-300 sm:text-3xl">{hindi}</p>
           <h1 className="mt-3 max-w-3xl text-4xl text-cream-50 sm:text-5xl lg:text-6xl">{title}</h1>
           <Flourish tone="dark" className="mt-7" />
-          {intro && <p className="mt-6 max-w-2xl text-lg text-cream-200">{intro}</p>}
+          {intro && <div className="mt-6 max-w-2xl text-lg text-cream-200">{intro}</div>}
         </div>
         {framed && (
           <div className="arch relative hidden h-96 w-72 overflow-hidden shadow-lift ring-4 ring-marigold-400/70 ring-offset-4 ring-offset-forest-900 lg:block">
