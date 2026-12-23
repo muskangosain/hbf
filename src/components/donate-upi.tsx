@@ -25,7 +25,7 @@ export function DonateUpi() {
   const payUrl = UPI ? upiPayUrl(UPI, amount ?? undefined) : null;
 
   return (
-    <div className="grid gap-8 rounded-card border border-border bg-cream-50 p-6 shadow-soft sm:p-8 lg:grid-cols-[auto_1fr] lg:gap-10">
+    <div className="grid gap-8 rounded-card border border-border bg-cream-50 p-6 shadow-soft sm:p-8 lg:grid-cols-[22rem_1fr] lg:items-center lg:gap-12">
       <QrPanel />
 
       <div>
@@ -116,13 +116,28 @@ function AmountChip({
   );
 }
 
+/**
+ * The QR, large and on pure white so phone cameras lock on quickly. It is an
+ * SVG, served as-is (`unoptimized`), so every module stays crisp and even.
+ */
 function QrPanel() {
   const qr = UPI?.qr ?? null;
   return (
-    <div className="mx-auto w-full max-w-60 lg:mx-0">
-      <div className="relative aspect-square overflow-hidden rounded-xl border border-cream-300 bg-white p-3">
+    <div className="mx-auto w-full max-w-[22rem] lg:mx-0">
+      <p className="mb-3 text-center text-sm font-semibold tracking-[0.15em] text-forest-800 uppercase">
+        Scan to donate
+      </p>
+      <div className="relative aspect-square rounded-2xl bg-white p-3 shadow-lift ring-4 ring-marigold-300">
         {qr ? (
-          <Image src={qr.src} alt={qr.alt} fill sizes="240px" className="object-contain p-3" />
+          <Image
+            src={qr.src}
+            alt={qr.alt}
+            width={53}
+            height={53}
+            unoptimized
+            priority
+            className="size-full"
+          />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-earth-300 bg-cream-100 text-center">
             <QrIcon className="size-12 text-ink-300" />
@@ -130,9 +145,12 @@ function QrPanel() {
           </div>
         )}
       </div>
-      <p className="mt-3 text-center text-sm text-ink-500 lg:text-left">
-        Scan with any UPI app
+      <p className="mt-4 text-center text-sm text-ink-500">
+        Open GPay, PhonePe, Paytm or any UPI app and scan
       </p>
+      {UPI && (
+        <p className="mt-1 text-center text-sm font-semibold text-forest-800">{UPI.payeeName}</p>
+      )}
     </div>
   );
 }

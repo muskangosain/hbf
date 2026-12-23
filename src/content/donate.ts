@@ -11,7 +11,10 @@ export type UpiDetails = {
   id: string;
   /** Payee name as registered with the bank; shown in UPI apps. */
   payeeName: string;
-  /** QR image from the bank or UPI app. `null` renders a placeholder frame. */
+  /**
+   * QR image for the UPI ID. Kept as an SVG redrawn from the exact payload of the
+   * founder's Google Pay QR, so it stays sharp at any size. `null` renders a placeholder frame.
+   */
   qr: ImageAsset | null;
 };
 
@@ -31,7 +34,7 @@ export const UPI: UpiDetails | null = {
   id: "prahladballabh07@oksbi",
   payeeName: "Prahlad Ballabh Goswami",
   qr: {
-    src: "/donate/upi-qr.png",
+    src: "/donate/upi-qr.svg",
     alt: "UPI QR code for prahladballabh07@oksbi, Prahlad Ballabh Goswami. Scan with any UPI app to donate.",
   },
 };
