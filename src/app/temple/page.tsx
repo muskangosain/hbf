@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { ChapterSection, withYears } from "@/components/chapter-section";
+import { Flourish, Jaali } from "@/components/ornaments";
 import { PageHeader } from "@/components/page-header";
 import { YearsSince } from "@/components/year";
 import {
   APPEARANCE_YEAR,
+  DARSHAN_SEASONS,
   EIGHTH_TEMPLE,
   HEADLINE,
   SALUTATION,
   SEVEN_TEMPLES,
   TEMPLES,
+  type DarshanSeason,
   type TempleStop,
 } from "@/content/temple";
 import { NAV_ITEMS } from "@/lib/nav";
@@ -40,6 +43,7 @@ export default function TemplePage() {
       />
       <SevenTemples />
       <EighthTemple />
+      <DarshanTimings />
     </>
   );
 }
@@ -115,3 +119,60 @@ function EighthTemple() {
     </ChapterSection>
   );
 }
+
+/** Daily darshan timings by season, as the founder gave them. */
+function DarshanTimings() {
+  return (
+    <section id="timings" className="relative isolate scroll-mt-24 overflow-hidden bg-forest-900 text-cream-50">
+      <Jaali className="-z-10 text-marigold-300/[0.06]" />
+      <div className="reveal mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <p className="devanagari text-2xl text-marigold-300 sm:text-3xl">दैनिक दर्शन समय</p>
+        <h2 className="mt-2 text-3xl text-cream-50 sm:text-4xl">Daily darshan timings</h2>
+        <Flourish tone="dark" className="mt-6" />
+        <p className="mt-6 max-w-2xl text-lg text-cream-200">
+          The mandir keeps two sets of timings in the year, changing on the day
+          after Holi and the day after Deepawali.
+        </p>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {DARSHAN_SEASONS.map((season) => (
+            <SeasonCard key={season.id} season={season} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SeasonCard({ season }: { season: DarshanSeason }) {
+  return (
+    <article className="rounded-card bg-cream-50 p-6 text-ink-700 shadow-lift ring-1 ring-marigold-300/40 sm:p-8">
+      <p className="devanagari text-3xl text-saffron-600">{season.hindi}</p>
+      <h3 className="mt-1 text-2xl">{season.title}</h3>
+      <p lang="hi" className="mt-3 text-[0.95rem] text-earth-600">
+        {season.periodHi}
+      </p>
+      <p className="text-sm text-ink-500">{season.period}</p>
+
+      <dl className="mt-6 divide-y divide-cream-300 border-y border-cream-300">
+        {season.sessions.map((s) => (
+          <div key={s.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
+            <dt>
+              <span className="devanagari text-lg text-saffron-600">{s.hindi}</span>
+              <span className="ml-2 text-sm font-medium tracking-wide text-ink-300 uppercase">{s.label}</span>
+            </dt>
+            <dd className="ml-auto text-right">
+              <span className="block font-display text-2xl font-semibold whitespace-nowrap text-forest-800">
+                {s.time}
+              </span>
+              <span lang="hi" className="block text-sm text-ink-500">
+                {s.timeHi}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  );
+}
+
