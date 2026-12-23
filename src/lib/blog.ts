@@ -11,7 +11,8 @@ import { POSTS, type Post } from "@/content/posts";
 export type { Post };
 
 export async function getPosts(): Promise<Post[]> {
-  return [...POSTS].sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Newest first; posts on the same day keep the order they are listed in.
+  return [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function getLatestPosts(limit = 3): Promise<Post[]> {

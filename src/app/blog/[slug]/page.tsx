@@ -39,7 +39,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               <h1 lang="hi" className="devanagari mt-3 text-3xl leading-snug text-saffron-600 sm:text-4xl sm:leading-snug">
                 {post.titleHi}
               </h1>
+              {post.subtitleHi && (
+                <p lang="hi" className="devanagari mt-3 text-xl leading-snug text-earth-500">
+                  {post.subtitleHi}
+                </p>
+              )}
               <p className="mt-4 font-display text-2xl text-forest-800 italic">{post.title}</p>
+              {post.subtitle && <p className="mt-1 text-ink-500">{post.subtitle}</p>}
             </>
           ) : (
             <>
@@ -76,7 +82,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 function FounderText({ post, hindi }: { post: Post; hindi: NonNullable<Post["hindi"]> }) {
   let next = 0;
   const english = hindi.blocks.map((block) =>
-    typeof block === "string" ? { kind: "p" as const, text: post.body[next++] } : { kind: "verse" as const, text: post.verseEnglish },
+    typeof block === "string"
+      ? { kind: "p" as const, text: post.body[next++] }
+      : "verse" in block
+        ? { kind: "verse" as const, text: post.verseEnglish }
+        : { kind: "heading" as const, text: block.english },
   );
   // Any English paragraphs beyond the Hindi ones still show.
   const rest = post.body.slice(next);
@@ -91,8 +101,12 @@ function FounderText({ post, hindi }: { post: Post; hindi: NonNullable<Post["hin
           {hindi.blocks.map((block, i) =>
             typeof block === "string" ? (
               <p key={i}>{block}</p>
-            ) : (
+            ) : "verse" in block ? (
               <Verse key={i} lines={block.verse} />
+            ) : (
+              <h2 key={i} className="devanagari mt-12 text-2xl leading-snug text-saffron-600">
+                {block.heading}
+              </h2>
             ),
           )}
         </div>
@@ -106,17 +120,21 @@ function FounderText({ post, hindi }: { post: Post; hindi: NonNullable<Post["hin
           In English
         </p>
         <div className="mt-5 space-y-6 text-lg leading-relaxed text-ink-700">
-          {english.map((item, i) =>
-            item.kind === "p" ? (
-              item.text && <p key={i}>{item.text}</p>
-            ) : (
-              item.text && (
-                <blockquote key={i} className="border-l-2 border-marigold-300 pl-5 font-display text-ink-500 italic">
+          {english.map((item, i) => {
+            if (!item.text) return null;
+            if (item.kind === "p") return <p key={i}>{item.text}</p>;
+            if (item.kind === "heading")
+              return (
+                <h2 key={i} className="mt-10 text-2xl">
                   {item.text}
-                </blockquote>
-              )
-            ),
-          )}
+                </h2>
+              );
+            return (
+              <blockquote key={i} className="border-l-2 border-marigold-300 pl-5 font-display text-ink-500 italic">
+                {item.text}
+              </blockquote>
+            );
+          })}
           {rest.map((paragraph, i) => (
             <p key={`r${i}`}>{paragraph}</p>
           ))}
