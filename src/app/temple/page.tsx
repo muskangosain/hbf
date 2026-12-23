@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { YearsSince } from "@/components/year";
 import {
   APPEARANCE_YEAR,
+  EIGHTH_TEMPLE,
   HEADLINE,
   SALUTATION,
   SEVEN_TEMPLES,
@@ -38,6 +39,7 @@ export default function TemplePage() {
         }
       />
       <SevenTemples />
+      <EighthTemple />
     </>
   );
 }
@@ -86,5 +88,30 @@ function TempleRow({ stop, index }: { stop: TempleStop; index: number }) {
         <p className="mt-1 text-[0.95rem] text-ink-500">{stop.note}</p>
       </div>
     </li>
+  );
+}
+
+/** The founder's call for a larger temple, with the seven before it as a row of steps. */
+function EighthTemple() {
+  return (
+    <ChapterSection chapter={EIGHTH_TEMPLE} tone="paper">
+      <ol aria-label="Eight temples" className="mt-10 flex flex-wrap items-center gap-2">
+        {TEMPLES.map((t, i) => (
+          <li
+            key={t.from}
+            title={`${t.place}, from ${t.from}`}
+            className="flex size-10 items-center justify-center rounded-full bg-forest-700 font-display text-sm font-semibold text-cream-50"
+          >
+            {i + 1}
+          </li>
+        ))}
+        <li
+          title="The eighth temple, yet to be built"
+          className="flex h-10 items-center justify-center gap-2 rounded-full border-2 border-dashed border-marigold-500 bg-cream-50 px-4 font-display text-sm font-semibold text-marigold-700"
+        >
+          8 <span className="devanagari font-normal">आठवाँ मंदिर</span>
+        </li>
+      </ol>
+    </ChapterSection>
   );
 }
