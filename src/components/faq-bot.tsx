@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FAQS, TRENDING_IDS, type FaqLink } from "@/content/faq";
 import { answer } from "@/lib/faq-engine";
-import { WHATSAPP_CHAT_URL } from "@/lib/site";
 import { ChatIcon, SendIcon, SparkleIcon } from "./icons";
 
 type Message = {
@@ -13,6 +12,8 @@ type Message = {
   text: string;
   textHi?: string;
   link?: FaqLink;
+  /** The question was outside the trained list. */
+  invalid?: boolean;
 };
 
 const GREETING: Message = {
@@ -22,9 +23,11 @@ const GREETING: Message = {
   textHi: "राधे राधे। दर्शन समय, वृंदावन पहुँचने, सेवा, उत्सव या दान के बारे में पूछें।",
 };
 
-const FALLBACK = {
-  text: "I don't have an answer for that yet. Try one of the trending questions, or message the trust on WhatsApp and we'll reply personally.",
-  textHi: "इसका उत्तर अभी मेरे पास नहीं है। ऊपर दिए प्रश्नों में से चुनें, या ट्रस्ट को WhatsApp पर संदेश भेजें, हम स्वयं उत्तर देंगे।",
+/** Reply to anything outside the trained questions. */
+const INVALID = {
+  text: "Invalid question. Please ask about the temple, darshan, sewa or donations, or pick one of the questions above.",
+  textHi: "अमान्य प्रश्न। कृपया मंदिर, दर्शन, सेवा या दान से जुड़ा प्रश्न पूछें, या ऊपर दिए प्रश्नों में से चुनें।",
+  invalid: true,
 };
 
 const trending = TRENDING_IDS.map((id) => FAQS.find((f) => f.id === id)).filter(
@@ -55,7 +58,7 @@ export function FaqBot() {
           textHi: match.faq.aHi,
           link: match.faq.link,
         }
-      : { id: nextId + 1, role: "bot", ...FALLBACK };
+      : { id: nextId + 1, role: "bot", ...INVALID };
 
     setMessages((prev) => [...prev, { id: nextId, role: "user", text: trimmed }, reply]);
     setNextId((n) => n + 2);
@@ -110,7 +113,11 @@ export function FaqBot() {
               <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-marigold-100 text-marigold-700">
                 <ChatIcon className="size-4" />
               </span>
-              <div className="max-w-[85%] space-y-2 rounded-2xl rounded-tl-sm border border-cream-300 bg-cream-100 px-4 py-3">
+              <div
+                className={`max-w-[85%] space-y-2 rounded-2xl rounded-tl-sm border px-4 py-3 ${
+                  m.invalid ? "border-lotus-200 bg-lotus-50" : "border-cream-300 bg-cream-100"
+                }`}
+              >
                 <p className="text-ink-900">{m.text}</p>
                 {m.textHi && <p className="text-[0.95rem] text-ink-500">{m.textHi}</p>}
                 {m.link && (
@@ -120,16 +127,6 @@ export function FaqBot() {
                   >
                     {m.link.label} →
                   </Link>
-                )}
-                {!m.link && m.text === FALLBACK.text && (
-                  <a
-                    href={WHATSAPP_CHAT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-peacock-600 underline-offset-4 hover:underline"
-                  >
-                    Message on WhatsApp →
-                  </a>
                 )}
               </div>
             </div>

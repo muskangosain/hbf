@@ -12,6 +12,10 @@ import type { Faq } from "@/content/faq";
  * light suffix stemming). A keyword shared by several entries is worth less
  * than one unique to a single entry, and each query word counts only once
  * per entry, against its best keyword.
+ *
+ * A reply needs at least one topical word. Everyday words ("today", "price",
+ * "best", "book"…) add to a real question's score but cannot make a match on
+ * their own, so off-topic questions get no answer instead of a wrong one.
  */
 
 const STOP_WORDS = new Set([
@@ -33,6 +37,18 @@ const STOP_WORDS = new Set([
   "कोई", "जी", "श्री", "भी", "तो", "या", "और", "पर", "मैं", "सकता", "सकती",
   "हूँ", "हूं", "कृपया", "लिए", "एक", "कैसे", "चाहिए", "थे", "था", "थी", "कब",
 ]);
+
+/**
+ * Words that appear in keywords but are too common to identify a question by
+ * themselves: "cricket score today" must not get the darshan-timings answer.
+ */
+const GENERIC_WORDS = [
+  "today", "now", "tomorrow", "best", "good", "price", "cost", "fee", "fees", "free",
+  "book", "booking", "who", "time", "date", "day", "number", "near", "far",
+  "phone", "mobile",
+  "delhi", "agra", "online", "help", "information", "info", "details",
+  "आज", "कल", "अभी", "कौन", "समय", "दिन", "तारीख", "कीमत", "दाम", "दिल्ली",
+];
 
 /** Spelling variants folded to one form before stemming. */
 const SYNONYMS: Record<string, string> = {
@@ -63,8 +79,12 @@ const SYNONYMS: Record<string, string> = {
 
 const SUFFIXES = ["ing", "ed", "es", "s", "e"] as const;
 
+/** Words the stemmer must leave alone ("banke" would become "bank"). */
+const NO_STEM = new Set(["banke"]);
+
 /** Light stemmer for English and romanised Hindi. Applied twice so "timings" and "timing" meet. */
 function stem(token: string): string {
+  if (NO_STEM.has(token)) return token;
   let t = token;
   for (let pass = 0; pass < 2; pass++) {
     if (t.length <= 4 || !/^[a-z]+$/.test(t)) return t;
@@ -93,6 +113,13 @@ export function tokenize(text: string): string[] {
     .filter((t) => t.length > 1 && !STOP_WORDS.has(t))
     .map((t) => stem(SYNONYMS[t] ?? t))
     .filter((t) => t.length > 0 && !STOP_WORDS.has(t));
+}
+
+/** GENERIC_WORDS through the same normalisation as queries and keywords. */
+let genericTokens: Set<string> | null = null;
+function isGeneric(token: string) {
+  genericTokens ??= new Set(GENERIC_WORDS.flatMap((w) => tokenize(w)));
+  return genericTokens.has(token);
 }
 
 type Prepared = {
@@ -138,8 +165,10 @@ function prepare(faqs: readonly Faq[]) {
   return prepared;
 }
 
-function score(tokens: string[], item: Prepared, idf: Map<string, number>): number {
+/** Score of an entry for a query, and whether any topical (non-generic) word matched. */
+function score(tokens: string[], item: Prepared, idf: Map<string, number>) {
   let total = 0;
+  let topical = false;
 
   for (const token of tokens) {
     let best = 0;
@@ -155,16 +184,22 @@ function score(tokens: string[], item: Prepared, idf: Map<string, number>): numb
         best = Math.max(best, 1.5 * weight);
       }
     }
+    // Only a keyword hit makes a question topical; the question-text bonus breaks ties.
+    if (best > 0 && !isGeneric(token)) topical = true;
     if (item.question.has(token)) best += 1;
     total += best;
   }
 
   const joined = ` ${tokens.join(" ")} `;
   for (const phrase of item.phrases) {
-    if (joined.includes(` ${phrase} `)) total += 3 * (idf.get(phrase) ?? 1);
+    if (joined.includes(` ${phrase} `)) {
+      total += 3 * (idf.get(phrase) ?? 1);
+      // A whole keyword phrase ("best time", "phone number") is specific enough.
+      topical = true;
+    }
   }
 
-  return total;
+  return { total, topical };
 }
 
 export type FaqMatch = { faq: Faq; score: number };
@@ -175,8 +210,9 @@ export function rank(query: string, faqs: readonly Faq[]): FaqMatch[] {
   if (tokens.length === 0) return [];
   const { items, idf } = prepare(faqs);
   return items
-    .map((item) => ({ faq: item.faq, score: score(tokens, item, idf) }))
-    .filter((m) => m.score > 0)
+    .map((item) => ({ item, ...score(tokens, item, idf) }))
+    .filter((m) => m.total > 0 && m.topical)
+    .map((m) => ({ faq: m.item.faq, score: m.total }))
     .sort((a, b) => b.score - a.score);
 }
 
