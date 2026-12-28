@@ -3,6 +3,7 @@ import { Mukta, Playfair_Display, Yatra_One } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SITE } from "@/lib/site";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -27,6 +28,7 @@ const yatra = Yatra_One({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: "Shri Haridas Bihari Trust",
     template: "%s | Shri Haridas Bihari Trust",
@@ -43,6 +45,14 @@ export const metadata: Metadata = {
     "katha",
     "bhajan",
   ],
+  alternates: { canonical: "./" },
+  // Each page's own title and description are used for shares; these fill in the rest.
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

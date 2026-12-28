@@ -5,6 +5,8 @@
 
 export const SITE = {
   name: "Shri Haridas Bihari Trust",
+  /** The live address; links in shares, the sitemap and search results use it. */
+  url: "https://www.haridasbiharitrust.com",
   nameHindi: "श्री हरिदास बिहारी ट्रस्ट",
   wordmarkHindi: "श्री हरिदास बिहारी",
   tagline: "Seva, satsang and service in Vrindavan",
